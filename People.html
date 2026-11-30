@@ -1,0 +1,1847 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Chronos // Where in Time? - Interactive Lab</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Montserrat:wght@300;400;700&display=swap" rel="stylesheet" />
+  <style>
+    /* ==========================================================================
+       CHRONOS // TIME TRAVEL DESIGN SYSTEM (MATCHING time.html)
+       ========================================================================== */
+    :root {
+      --bg-dark: #0d0f1a;
+      --panel-bg: #161a2b;
+      --neon-cyan: #00e5ff;
+      --neon-purple: #9933ff;
+      --neon-gold: #ffcc00;
+      --neon-green: #39ff14;
+      --neon-red: #ff3355;
+      --text-main: #f5f5f5;
+      --text-muted: #9aa4b8;
+      --radius-lg: 10px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      font-family: 'Montserrat', sans-serif;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+      background-color: var(--bg-dark);
+      color: var(--text-main);
+      -webkit-font-smoothing: antialiased;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      display: flex;
+      flex-direction: column;
+      overflow-x: hidden;
+      position: relative;
+      background-image:
+        radial-gradient(circle at 15% 25%, rgba(0, 229, 255, 0.08), transparent 35%),
+        radial-gradient(circle at 85% 75%, rgba(153, 51, 255, 0.08), transparent 35%),
+        radial-gradient(circle at 50% 50%, rgba(255, 204, 0, 0.04), transparent 45%);
+    }
+
+    /* Full-Screen Animated Star / Time-Particle Background */
+    #particles {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* Confetti Canvas for Mission Complete */
+    #confetti-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 990;
+    }
+
+    /* ==========================================================================
+       TOP HEADER BANNER
+       ========================================================================== */
+    .header-banner {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background-color: rgba(13, 15, 26, 0.95);
+      backdrop-filter: blur(10px);
+      border-bottom: 3px solid transparent;
+      border-image: linear-gradient(to right, var(--neon-cyan), var(--neon-purple), var(--neon-gold), var(--neon-cyan)) 1;
+      padding: 14px 24px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px 18px;
+      box-shadow: 0 0 20px rgba(0, 229, 255, 0.12);
+    }
+
+    .header-left {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .header-banner h1 {
+      margin: 0;
+      font-family: 'Playfair Display', serif;
+      font-size: 1.6rem;
+      font-weight: 900;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: #fff;
+      text-shadow: 0 0 10px rgba(0, 229, 255, 0.65);
+      line-height: 1.15;
+    }
+
+    .stats {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: var(--neon-gold);
+      text-shadow: 0 0 8px rgba(255, 204, 0, 0.35);
+    }
+
+    .stat-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 6px;
+      background: rgba(22, 26, 43, 0.92);
+      border: 1px solid rgba(255, 204, 0, 0.32);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .stat-chip.cyan {
+      color: var(--neon-cyan);
+      border-color: rgba(0, 229, 255, 0.35);
+      text-shadow: 0 0 8px rgba(0, 229, 255, 0.35);
+    }
+
+    /* ==========================================================================
+       SHARED ACTION BUTTONS & CONTAINERS (MATCHING time.html)
+       ========================================================================== */
+    .action-btn {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.9rem;
+      font-weight: 700;
+      padding: 11px 16px;
+      background: transparent;
+      border: 1px solid var(--neon-cyan);
+      border-radius: 6px;
+      cursor: pointer;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: var(--text-main);
+      transition: all 0.25s ease;
+      position: relative;
+      overflow: hidden;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    .action-btn:hover:not(:disabled) {
+      background: var(--neon-cyan);
+      color: var(--bg-dark);
+      border-color: var(--neon-cyan);
+      transform: translateY(-2px);
+      box-shadow: 0 0 15px rgba(0, 229, 255, 0.45);
+    }
+
+    .action-btn:active:not(:disabled) {
+      transform: translateY(0) scale(0.98);
+    }
+
+    .action-btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .action-btn.btn-back {
+      padding: 7px 12px;
+      font-size: 0.78rem;
+      border-color: rgba(0, 229, 255, 0.6);
+    }
+
+    .action-btn.btn-sound {
+      padding: 6px 12px;
+      font-size: 0.78rem;
+      border-color: #4a5680;
+      color: var(--text-muted);
+    }
+
+    .action-btn.btn-sound:hover:not(:disabled) {
+      background: rgba(0, 229, 255, 0.16);
+      color: var(--neon-cyan);
+      border-color: var(--neon-cyan);
+      box-shadow: 0 0 12px rgba(0, 229, 255, 0.25);
+    }
+
+    .action-btn.btn-gold {
+      border-color: var(--neon-gold);
+      color: var(--neon-gold);
+    }
+
+    .action-btn.btn-gold:hover:not(:disabled) {
+      background: var(--neon-gold);
+      color: var(--bg-dark);
+      border-color: var(--neon-gold);
+      box-shadow: 0 0 15px rgba(255, 204, 0, 0.45);
+    }
+
+    .action-btn.btn-purple {
+      border-color: var(--neon-purple);
+      color: #e4ccff;
+    }
+
+    .action-btn.btn-purple:hover:not(:disabled) {
+      background: var(--neon-purple);
+      color: #ffffff;
+      border-color: var(--neon-purple);
+      box-shadow: 0 0 15px rgba(153, 51, 255, 0.45);
+    }
+
+    .btn-correct {
+      background-color: rgba(57, 255, 20, 0.2) !important;
+      border-color: var(--neon-green) !important;
+      color: var(--neon-green) !important;
+      box-shadow: 0 0 18px rgba(57, 255, 20, 0.35) !important;
+    }
+
+    .btn-wrong {
+      background-color: rgba(255, 51, 85, 0.2) !important;
+      border-color: var(--neon-red) !important;
+      color: var(--neon-red) !important;
+      box-shadow: 0 0 18px rgba(255, 51, 85, 0.35) !important;
+    }
+
+    /* ==========================================================================
+       MAIN APP CONTAINER & CONTROL BAR
+       ========================================================================== */
+    #app-container {
+      max-width: 960px;
+      width: 100%;
+      margin: 1.5rem auto 2.5rem;
+      padding: 0 1rem;
+      position: relative;
+      z-index: 10;
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+    }
+
+    .control-bar {
+      background: var(--panel-bg);
+      border: 1px solid rgba(153, 51, 255, 0.32);
+      border-radius: var(--radius-lg);
+      padding: 12px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+    }
+
+    .mode-switch {
+      display: inline-flex;
+      background: var(--bg-dark);
+      padding: 4px;
+      border-radius: 8px;
+      border: 1px solid rgba(153, 51, 255, 0.42);
+      gap: 4px;
+    }
+
+    .mode-btn {
+      padding: 8px 14px;
+      border-radius: 5px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      cursor: pointer;
+      transition: all 0.22s ease;
+    }
+
+    .mode-btn:hover {
+      color: var(--text-main);
+    }
+
+    .mode-btn.active {
+      background: rgba(153, 51, 255, 0.25);
+      border-color: var(--neon-purple);
+      color: #ffffff;
+      box-shadow: 0 0 12px rgba(153, 51, 255, 0.45);
+    }
+
+    .control-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    /* Main Panel (matching .reading-container from time.html) */
+    .reading-container {
+      background: var(--panel-bg);
+      padding: 1.75rem;
+      border-radius: var(--radius-lg);
+      border: 1px solid rgba(153, 51, 255, 0.3);
+      line-height: 1.6;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55);
+    }
+
+    /* Round Header & Progress Track */
+    .round-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .round-counter {
+      font-size: 0.85rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+      color: var(--text-muted);
+      text-transform: uppercase;
+    }
+
+    .era-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 6px;
+      background: rgba(255, 204, 0, 0.12);
+      border: 1px solid var(--neon-gold);
+      color: var(--neon-gold);
+      font-weight: 700;
+      font-size: 0.88rem;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      box-shadow: 0 0 12px rgba(255, 204, 0, 0.2);
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 6px;
+      background: rgba(255, 255, 255, 0.08);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 1.4rem;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--neon-cyan), var(--neon-purple), var(--neon-gold));
+      box-shadow: 0 0 12px rgba(0, 229, 255, 0.65);
+      transition: width 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* ==========================================================================
+       TEMPORAL ARCHIVE PHOTO FRAME & BLIND PLACEHOLDER
+       ========================================================================== */
+    .photo-stage {
+      position: relative;
+      width: 100%;
+      max-width: 680px;
+      margin: 0 auto 1.25rem;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      border: 2px solid rgba(0, 229, 255, 0.42);
+      background: #090b14;
+      box-shadow:
+        0 0 24px rgba(0, 229, 255, 0.16),
+        inset 0 0 30px rgba(0, 0, 0, 0.7);
+      aspect-ratio: 16 / 10;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .photo-stage img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .photo-stage img.hidden {
+      display: none;
+    }
+
+    /* Corner sci-fi scanner accents */
+    .photo-stage::before,
+    .photo-stage::after {
+      content: "";
+      position: absolute;
+      width: 20px;
+      height: 20px;
+      pointer-events: none;
+      z-index: 4;
+    }
+    .photo-stage::before {
+      top: 10px;
+      left: 10px;
+      border-top: 2px solid var(--neon-cyan);
+      border-left: 2px solid var(--neon-cyan);
+    }
+    .photo-stage::after {
+      bottom: 10px;
+      right: 10px;
+      border-bottom: 2px solid var(--neon-purple);
+      border-right: 2px solid var(--neon-purple);
+    }
+
+    .photo-placeholder {
+      width: 100%;
+      height: 100%;
+      padding: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: 10px;
+      background:
+        repeating-linear-gradient(
+          0deg,
+          rgba(0, 229, 255, 0.03) 0px,
+          rgba(0, 229, 255, 0.03) 1px,
+          transparent 1px,
+          transparent 4px
+        ),
+        radial-gradient(circle at 50% 45%, rgba(153, 51, 255, 0.16), rgba(9, 11, 20, 0.96) 72%);
+    }
+
+    .placeholder-kicker {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--neon-cyan);
+      padding: 4px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(0, 229, 255, 0.45);
+      background: rgba(0, 229, 255, 0.08);
+    }
+
+    .placeholder-icon {
+      width: 78px;
+      height: 78px;
+      border-radius: 50%;
+      background: rgba(22, 26, 43, 0.85);
+      border: 1px solid rgba(153, 51, 255, 0.55);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--neon-cyan);
+      box-shadow: 0 0 22px rgba(153, 51, 255, 0.35);
+      margin: 4px 0;
+    }
+
+    .placeholder-era-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.45rem;
+      font-weight: 900;
+      color: #ffffff;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      margin: 0;
+      text-shadow: 0 0 12px rgba(255, 204, 0, 0.4);
+    }
+
+    .placeholder-era-title span {
+      color: var(--neon-gold);
+    }
+
+    .placeholder-note {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      max-width: 440px;
+      line-height: 1.45;
+      background: rgba(13, 15, 26, 0.78);
+      border: 1px dashed rgba(154, 164, 184, 0.35);
+      border-radius: 6px;
+      padding: 6px 12px;
+    }
+
+    .photo-attribution {
+      position: absolute;
+      bottom: 8px;
+      left: 10px;
+      right: 10px;
+      z-index: 5;
+      font-size: 0.72rem;
+      color: rgba(245, 245, 245, 0.85);
+      background: rgba(13, 15, 26, 0.78);
+      padding: 4px 10px;
+      border-radius: 5px;
+      text-align: center;
+      backdrop-filter: blur(4px);
+    }
+
+    /* Hint Box */
+    .hint-bar {
+      max-width: 680px;
+      margin: 0 auto 1.35rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .hint-box {
+      display: none;
+      width: 100%;
+      background: rgba(255, 204, 0, 0.08);
+      border: 1px solid rgba(255, 204, 0, 0.45);
+      border-left: 4px solid var(--neon-gold);
+      border-radius: 6px;
+      padding: 11px 15px;
+      font-size: 0.92rem;
+      color: #fff6d1;
+      text-align: left;
+      animation: popIn 0.25s ease forwards;
+    }
+
+    .hint-box.visible {
+      display: block;
+    }
+
+    .question-prompt {
+      text-align: center;
+      font-family: 'Playfair Display', serif;
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: #ffffff;
+      margin: 0 0 1.15rem;
+      letter-spacing: 0.5px;
+    }
+
+    /* ==========================================================================
+       FLAG CHOICE GRID (3x3 FOR ALL 9 FLAGS, 2x2 FOR 4-CHOICE MODE)
+       ========================================================================== */
+    .flag-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+
+    .flag-grid.mode-four {
+      grid-template-columns: repeat(2, 1fr);
+      max-width: 680px;
+      margin: 0 auto;
+    }
+
+    .flag-btn {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 14px;
+      background: rgba(13, 15, 26, 0.85);
+      border: 1px solid rgba(0, 229, 255, 0.32);
+      border-radius: 8px;
+      color: var(--text-main);
+      cursor: pointer;
+      text-align: left;
+      transition: all 0.22s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .flag-btn:hover:not(:disabled) {
+      background: rgba(0, 229, 255, 0.14);
+      border-color: var(--neon-cyan);
+      transform: translateY(-2px);
+      box-shadow: 0 6px 18px rgba(0, 229, 255, 0.22);
+    }
+
+    .flag-btn:disabled {
+      cursor: default;
+    }
+
+    .flag-btn.dimmed {
+      opacity: 0.42;
+    }
+
+    .flag-svg-wrap {
+      width: 52px;
+      height: 34px;
+      border-radius: 4px;
+      overflow: hidden;
+      flex-shrink: 0;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.45);
+      background: #000;
+    }
+
+    .flag-svg-wrap svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .flag-btn-text {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      min-width: 0;
+    }
+
+    .flag-country-name {
+      font-weight: 700;
+      font-size: 0.92rem;
+      color: inherit;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .flag-nationality {
+      font-size: 0.74rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+    }
+
+    .flag-btn.btn-correct .flag-nationality,
+    .flag-btn.btn-wrong .flag-nationality {
+      color: inherit;
+      opacity: 0.9;
+    }
+
+    /* ==========================================================================
+       REVEALED FACT CARD
+       ========================================================================== */
+    .fact-card {
+      margin-top: 1.4rem;
+      background: rgba(13, 15, 26, 0.92);
+      border: 1px solid var(--neon-cyan);
+      border-radius: var(--radius-lg);
+      padding: 1.25rem 1.4rem;
+      box-shadow: 0 0 24px rgba(0, 229, 255, 0.16);
+      animation: popIn 0.3s ease-out forwards;
+    }
+
+    .fact-card.is-wrong {
+      border-color: var(--neon-red);
+      box-shadow: 0 0 22px rgba(255, 51, 85, 0.18);
+    }
+
+    .fact-card.is-correct {
+      border-color: var(--neon-green);
+      box-shadow: 0 0 22px rgba(57, 255, 20, 0.18);
+    }
+
+    .fact-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+
+    .fact-identity {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .fact-label {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.3rem;
+      font-weight: 900;
+      color: #ffffff;
+      margin: 0;
+      letter-spacing: 0.5px;
+    }
+
+    .fact-status-pill {
+      padding: 4px 11px;
+      border-radius: 5px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+    }
+
+    .fact-status-pill.correct {
+      background: rgba(57, 255, 20, 0.16);
+      border: 1px solid var(--neon-green);
+      color: var(--neon-green);
+    }
+
+    .fact-status-pill.wrong {
+      background: rgba(255, 51, 85, 0.16);
+      border: 1px solid var(--neon-red);
+      color: var(--neon-red);
+    }
+
+    .fact-text {
+      margin: 0 0 1rem;
+      font-size: 0.96rem;
+      color: var(--text-main);
+      line-height: 1.65;
+    }
+
+    .fact-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .fact-id-note {
+      font-size: 0.74rem;
+      color: var(--text-muted);
+      font-family: monospace;
+    }
+
+    /* ==========================================================================
+       MISSION COMPLETE SUMMARY SCREEN
+       ========================================================================== */
+    .summary-header {
+      text-align: center;
+      margin-bottom: 1.5rem;
+    }
+
+    .summary-header h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 2rem;
+      font-weight: 900;
+      color: var(--neon-cyan);
+      text-transform: uppercase;
+      letter-spacing: 1.2px;
+      margin: 0 0 6px;
+      text-shadow: 0 0 14px rgba(0, 229, 255, 0.55);
+    }
+
+    .summary-stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-bottom: 1.6rem;
+    }
+
+    .summary-stat-box {
+      background: var(--bg-dark);
+      border: 1px solid rgba(0, 229, 255, 0.28);
+      border-radius: 8px;
+      padding: 14px 10px;
+      text-align: center;
+    }
+
+    .summary-stat-k {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      color: var(--text-muted);
+    }
+
+    .summary-stat-v {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.6rem;
+      font-weight: 900;
+      margin-top: 4px;
+    }
+
+    .recap-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.15rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--neon-gold);
+      margin: 0 0 12px;
+    }
+
+    .recap-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: 10px;
+      margin-bottom: 1.6rem;
+    }
+
+    .recap-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: var(--bg-dark);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 8px;
+      padding: 10px 12px;
+    }
+
+    .recap-item.hit {
+      border-color: rgba(57, 255, 20, 0.45);
+    }
+
+    .recap-item.miss {
+      border-color: rgba(255, 51, 85, 0.45);
+    }
+
+    .recap-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .recap-flag {
+      width: 40px;
+      height: 26px;
+      border-radius: 3px;
+      overflow: hidden;
+      flex-shrink: 0;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    .recap-flag svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .recap-name {
+      font-weight: 700;
+      font-size: 0.86rem;
+      color: var(--text-main);
+    }
+
+    .recap-country {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+    }
+
+    .recap-badge {
+      font-size: 0.78rem;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .summary-actions {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    /* ==========================================================================
+       NON-BLOCKING TOAST BANNER (EXACTLY MATCHING time.html)
+       ========================================================================== */
+    #toast-banner {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(100px);
+      background: rgba(22, 26, 43, 0.96);
+      border: 1px solid var(--neon-cyan);
+      color: #fff;
+      padding: 12px 24px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 0.94rem;
+      box-shadow: 0 8px 30px rgba(0, 229, 255, 0.3);
+      z-index: 999;
+      opacity: 0;
+      transition: all 0.3s ease;
+      pointer-events: none;
+      text-align: center;
+      max-width: 92vw;
+    }
+
+    #toast-banner.show {
+      transform: translateX(-50%) translateY(0);
+      opacity: 1;
+    }
+
+    /* ==========================================================================
+       ANIMATIONS (MATCHING time.html)
+       ========================================================================== */
+    @keyframes popIn {
+      0% { transform: scale(0.98); opacity: 0; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+
+    .animate-pop {
+      animation: popIn 0.35s ease-out forwards;
+    }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-5px); }
+      50% { transform: translateX(5px); }
+      75% { transform: translateX(-5px); }
+    }
+
+    .shake {
+      animation: shake 0.32s ease-in-out;
+    }
+
+    /* ==========================================================================
+       RESPONSIVE DESIGN
+       ========================================================================== */
+    @media (max-width: 768px) {
+      .header-banner {
+        padding: 12px 14px;
+      }
+      .header-banner h1 {
+        font-size: 1.25rem;
+      }
+      .reading-container {
+        padding: 1.2rem;
+      }
+      .flag-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .summary-stats-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .flag-grid,
+      .flag-grid.mode-four {
+        grid-template-columns: 1fr;
+      }
+      .placeholder-era-title {
+        font-size: 1.15rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Animated Star / Time-Particle Canvas -->
+  <canvas id="particles"></canvas>
+  <canvas id="confetti-canvas"></canvas>
+
+  <!-- ==================== TOP HEADER BANNER ==================== -->
+  <header class="header-banner">
+    <div class="header-left">
+      <a href="time.html" class="action-btn btn-back">← Back to Hub</a>
+      <h1>Chronos // Where in Time?</h1>
+    </div>
+
+    <div class="stats">
+      <span id="xp-counter" class="stat-chip">🧠 0 Mind Points</span>
+      <span id="score-counter" class="stat-chip cyan">Score: 0 / 9</span>
+      <button id="sound-toggle-btn" class="action-btn btn-sound" type="button" aria-label="Toggle Sound">
+        🔊 Sound On
+      </button>
+    </div>
+  </header>
+
+  <!-- ==================== MAIN WORKSPACE ==================== -->
+  <main id="app-container">
+    <!-- Top Mode & Restart Control Bar -->
+    <section class="control-bar" aria-label="Game Controls">
+      <div class="mode-switch" role="group" aria-label="Answer Choice Mode">
+        <button id="mode-all-btn" class="mode-btn active" type="button">All 9 Flags</button>
+        <button id="mode-four-btn" class="mode-btn" type="button">4-Choice Mode</button>
+      </div>
+
+      <div class="control-right">
+        <button id="restart-btn" class="action-btn btn-purple" type="button" style="padding: 8px 14px; font-size: 0.78rem;">
+          ↻ Shuffle &amp; Restart
+        </button>
+      </div>
+    </section>
+
+    <!-- Dynamic Game Stage (Round View or Mission Complete Summary) -->
+    <section id="game-stage" class="reading-container animate-pop" aria-live="polite">
+      <!-- Rendered dynamically by JS -->
+    </section>
+  </main>
+
+  <!-- Non-Blocking Toast Banner -->
+  <div id="toast-banner" role="status" aria-live="polite"></div>
+
+  <script>
+    /* ==========================================================================
+       1. GAME DATA — PASTE WIKIMEDIA COMMONS IMAGE URLs HERE
+       --------------------------------------------------------------------------
+       How to add real Wikimedia Commons photos:
+       1. Open any image page on commons.wikimedia.org
+       2. Copy the direct image URL (usually starts with https://upload.wikimedia.org/...)
+       3. Paste it inside `wikiCommonsUrl: "..."` for the matching entry below.
+       4. Optionally add photographer/license credit inside `attribution: "..."`.
+       When `wikiCommonsUrl` is empty (""), the game automatically renders a blind
+       sci-fi Temporal Archive Photo Placeholder so the quiz remains fully playable.
+       ========================================================================== */
+    const PEOPLE_DATA = [
+      {
+        id: "germany-1930",
+        era: "1930",
+        country: "Germany",
+        nationality: "German",
+        label: "1930 German",
+        wikiCommonsUrl: "german1930.jpg", // <-- Paste Wikimedia Commons direct image URL here
+        attribution: "",
+        placeholderLabel: "Wikimedia Commons Placeholder: 1930 German",
+        hint: "Central European interwar fashion, Weimar-era street style and architecture.",
+        fact: "In 1930, Weimar Germany was a hub of modernist design (Bauhaus), cinema, and urban street culture."
+      },
+      {
+        id: "usa-1800",
+        era: "1800",
+        country: "United States",
+        nationality: "American",
+        label: "1800 American",
+        wikiCommonsUrl: "John_Adams1800usa.jpg", // <-- Paste Wikimedia Commons direct image URL here
+        attribution: "",
+        placeholderLabel: "Wikimedia Commons Placeholder: 1800 American",
+        hint: "Early Federal-period attire, tailcoats, bonnets, and newly founded republic style.",
+        fact: "In 1800, the United States had just moved its capital to Washington, D.C., and fashion reflected the early Federal era."
+        },
+        {
+        id: "mexico-2000",
+        era: "2000",
+        country: "Mexico",
+        nationality: "Mexican",
+        label: "2000 Mexican",
+        wikiCommonsUrl: "mexico2000.jpg", // <-- Paste Wikimedia Commons direct image URL here
+        attribution: "",
+        placeholderLabel: "Wikimedia Commons Placeholder: 2000 Mexican",
+        hint: "Turn-of-the-millennium Latin American urban and cultural street life.",
+        fact: "By the year 2000, Mexico City was one of the largest metropolitan areas in the world, blending centuries of heritage with Y2K culture."
+      },
+      {
+        id: "taiwan-1990s",
+        era: "1990s",
+        country: "Taiwan",
+        nationality: "Taiwanese",
+        label: "1990s Taiwanese",
+        wikiCommonsUrl: "taiwan1990s.jpg", // <-- Paste Wikimedia Commons direct image URL here
+        attribution: "",
+        placeholderLabel: "Wikimedia Commons Placeholder: 1990s Taiwanese",
+        hint: "Vibrant East Asian night markets, scooters, and 90s street fashion in a rapidly growing tech economy.",
+        fact: "During the 1990s, Taiwan experienced rapid democratic transformation and became a global leader in semiconductors and pop culture."
+      },
+      {
+        id: "brazil-2000",
+        era: "2000",
+        country: "Brazil",
+        nationality: "Brazilian",
+        label: "2000 Brazilians",
+        wikiCommonsUrl: "brazil2000.jpg", // <-- Paste Wikimedia Commons direct image URL here
+        attribution: "",
+        placeholderLabel: "Wikimedia Commons Placeholder: 2000 Brazilians",
+        hint: "South American coastal energy, vibrant colors, football culture, and Y2K style.",
+        fact: "In 2000, Brazil celebrated 500 years since Portuguese arrival and was renowned worldwide for its music, carnival, and football culture."
+      },
+      {
+        id: "france-1998",
+        era: "1998",
+        country: "France",
+        nationality: "French",
+        label: "1998 French",
+        wikiCommonsUrl: "france1998.jpg", // <-- Paste Wikimedia Commons direct image URL here
+        attribution: "",
+        placeholderLabel: "Wikimedia Commons Placeholder: 1998 French",
+        hint: "Western European chic, tricolor pride, and historic 1998 World Cup summer energy.",
+        fact: "In 1998, France hosted and won its first FIFA World Cup, sparking massive celebrations along the Champs-Élysées."
+      },
+      {
+        id: "russia-1950",
+        era: "1950",
+        country: "Russia",
+        nationality: "Russian",
+        label: "1950 Russian",
+        wikiCommonsUrl: "russia1950.jpg", // <-- Paste Wikimedia Commons direct image URL here
+        attribution: "",
+        placeholderLabel: "Wikimedia Commons Placeholder: 1950 Russian",
+        hint: "Post-WWII Soviet-era winter coats, ushankas, headscarves, and grand neoclassical backdrops.",
+        fact: "In 1950, post-war Russia (then part of the Soviet Union) was rebuilding cities and entering the early Cold War and Space Race era."
+      },
+      {
+        id: "japan-1900",
+        era: "1900",
+        country: "Japan",
+        nationality: "Japanese",
+        label: "1900 Japanese",
+        wikiCommonsUrl: "japan1900.jpg", // <-- Paste Wikimedia Commons direct image URL here
+        attribution: "",
+        placeholderLabel: "Wikimedia Commons Placeholder: 1900 Japanese",
+        hint: "Meiji-era blend of traditional kimono and newly adopted Western hats and suits.",
+        fact: "Around 1900 (the Meiji era), Japan rapidly modernized while blending traditional kimono dress with Western architecture and railways."
+      },
+      {
+        id: "china-1980",
+        era: "1980",
+        country: "China",
+        nationality: "Chinese",
+        label: "1980 Chinese",
+        wikiCommonsUrl: "china1980.jpg", // <-- Paste Wikimedia Commons direct image URL here
+        attribution: "",
+        placeholderLabel: "Wikimedia Commons Placeholder: 1980 Chinese",
+        hint: "Early Reform and Opening-up era: bicycles, Mao suits transitioning to colorful 80s fashion.",
+        fact: "In 1980, China was at the dawn of its Reform and Opening-up era, with bustling bicycle lanes and emerging modern street fashion."
+      },
+      {
+        id: "italy-1960",
+        era: "1960",
+        country: "Italy",
+        nationality: "Italian",
+        label: "1960 Italian",
+        wikiCommonsUrl: "italy1960.jpg", // <-- Paste Wikimedia Commons direct image URL here
+        attribution: "",
+        placeholderLabel: "Wikimedia Commons Placeholder: 1960 Italian",
+        hint: "Post-war Italian elegance, Vespa scooters, and the rise of Italian cinema and fashion.",
+        fact: "In 1960, Italy was experiencing a post-war economic boom, with iconic fashion houses and the golden age of Italian cinema."
+      },
+      {
+        id: "south-africa-1994",
+        era: "1994",
+        country: "South Africa",
+        nationality: "South African",
+        label: "1994 South African",
+        wikiCommonsUrl: "southafrica1994.jpg", // <-- Paste Wikimedia Commons direct image URL here
+        attribution: "",
+        placeholderLabel: "Wikimedia Commons Placeholder: 1994 South African",
+        hint: "Post-apartheid era, Nelson Mandela's presidency, and vibrant cultural renaissance.",
+        fact: "In 1994, South Africa held its first democratic elections, marking the end of apartheid and the beginning of Nelson Mandela's presidency."
+      },
+      {
+        id: "China-2010",
+        era: "2010",
+        country: "China",
+        nationality: "Chinese",
+        label: "2010 Chinese",
+        wikiCommonsUrl: "china2010.jpg", // <-- Paste Wikimedia Commons direct image URL here
+        attribution: "",
+        placeholderLabel: "Wikimedia Commons Placeholder: 2010 Chinese",
+        hint: "Early 2010s China, with rapid urbanization, technological advancement, and a growing global influence.",
+        fact: "In 2010, China was experiencing rapid economic growth and urbanization, becoming the world's second-largest economy."
+      },
+      {
+        id: "Taiwan-2020",
+        era: "2020",
+        country: "Taiwan",
+        nationality: "Taiwanese",
+        label: "2020 Taiwanese",
+        wikiCommonsUrl: "taiwan2020.jpg", // <-- Paste Wikimedia Commons direct image URL here
+        attribution: "",
+        placeholderLabel: "Wikimedia Commons Placeholder: 2020 Taiwanese",
+        hint: "Contemporary Taiwan, with a blend of traditional culture and modern urban life.",
+        fact: "In 2020, Taiwan was a vibrant democracy with a strong economy and a rich cultural heritage."
+      },
+      {
+        id: "Germany-2020",
+        era: "2020",
+        country: "Germany",
+        nationality: "German",
+        label: "2020 German",
+        wikiCommonsUrl: "germany2020.jpg", // <-- Paste Wikimedia Commons direct image URL here
+        attribution: "",
+        placeholderLabel: "Wikimedia Commons Placeholder: 2020 German",
+        hint: "Modern Germany, with a focus on sustainability, technology, and cultural diversity.",
+        fact: "In 2020, Germany was a leading European nation known for its engineering, culture, and commitment to environmental sustainability."
+      },
+      {
+        id: "USA-2020",
+        era: "2020",
+        country: "United States",
+        nationality: "American",
+        label: "2020 American",
+        wikiCommonsUrl: "usa2020.jpg", // <-- Paste Wikimedia Commons direct image URL here
+        attribution: "",
+        placeholderLabel: "Wikimedia Commons Placeholder: 2020 American",
+        hint: "Contemporary United States, with a focus on technology, diversity, and cultural influence.",
+        fact: "In 2020, the United States was a global leader in technology, culture, and politics, facing challenges and opportunities in a rapidly changing world."
+      }
+    
+    ];
+
+    /* ==========================================================================
+       2. CRISP INLINE SVG FLAGS FOR ALL 9 COUNTRIES
+       ========================================================================== */
+    const COUNTRY_FLAGS = {
+      "Germany": `<svg viewBox="0 0 60 40" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Flag of Germany">
+        <rect width="60" height="13.34" y="0" fill="#000000"/>
+        <rect width="60" height="13.34" y="13.33" fill="#DD0000"/>
+        <rect width="60" height="13.34" y="26.66" fill="#FFCE00"/>
+      </svg>`,
+
+      "United States": `<svg viewBox="0 0 60 40" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Flag of United States">
+        <rect width="60" height="40" fill="#FFFFFF"/>
+        <g fill="#B22234">
+          <rect y="0" width="60" height="3.08"/>
+          <rect y="6.15" width="60" height="3.08"/>
+          <rect y="12.31" width="60" height="3.08"/>
+          <rect y="18.46" width="60" height="3.08"/>
+          <rect y="24.62" width="60" height="3.08"/>
+          <rect y="30.77" width="60" height="3.08"/>
+          <rect y="36.92" width="60" height="3.08"/>
+        </g>
+        <rect width="26" height="21.54" fill="#3C3B6E"/>
+        <g fill="#FFFFFF">
+          <circle cx="4" cy="3.5" r="1"/><circle cx="9" cy="3.5" r="1"/><circle cx="14" cy="3.5" r="1"/><circle cx="19" cy="3.5" r="1"/><circle cx="23.5" cy="3.5" r="1"/>
+          <circle cx="6.5" cy="7.2" r="1"/><circle cx="11.5" cy="7.2" r="1"/><circle cx="16.5" cy="7.2" r="1"/><circle cx="21.5" cy="7.2" r="1"/>
+          <circle cx="4" cy="10.8" r="1"/><circle cx="9" cy="10.8" r="1"/><circle cx="14" cy="10.8" r="1"/><circle cx="19" cy="10.8" r="1"/><circle cx="23.5" cy="10.8" r="1"/>
+          <circle cx="6.5" cy="14.4" r="1"/><circle cx="11.5" cy="14.4" r="1"/><circle cx="16.5" cy="14.4" r="1"/><circle cx="21.5" cy="14.4" r="1"/>
+          <circle cx="4" cy="18" r="1"/><circle cx="9" cy="18" r="1"/><circle cx="14" cy="18" r="1"/><circle cx="19" cy="18" r="1"/><circle cx="23.5" cy="18" r="1"/>
+        </g>
+      </svg>`,
+
+      "Mexico": `<svg viewBox="0 0 60 40" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Flag of Mexico">
+        <rect width="20" height="40" x="0" fill="#006847"/>
+        <rect width="20" height="40" x="20" fill="#FFFFFF"/>
+        <rect width="20" height="40" x="40" fill="#CE1126"/>
+        <!-- Stylized Coat of Arms Emblem -->
+        <g transform="translate(30,20)">
+          <path d="M-5.5,3 C-4.5,6.5 4.5,6.5 5.5,3" fill="none" stroke="#006847" stroke-width="1.6" stroke-linecap="round"/>
+          <ellipse cx="0" cy="-1" rx="3.4" ry="4.2" fill="#8B5A2B"/>
+          <path d="M-4.5,-2 Q0,-6 4.5,-2 Q1.5,0 -1.5,0 Z" fill="#6D431D"/>
+          <circle cx="0" cy="-4.5" r="1.3" fill="#8B5A2B"/>
+          <path d="M-2,2 L2,2 L0,4.5 Z" fill="#2E7D32"/>
+          <circle cx="0" cy="4.2" r="0.9" fill="#D4AF37"/>
+        </g>
+      </svg>`,
+
+      "Taiwan": `<svg viewBox="0 0 60 40" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Flag of Taiwan">
+        <rect width="60" height="40" fill="#FE0000"/>
+        <rect width="30" height="20" fill="#000095"/>
+        <!-- 12-Rayed White Sun -->
+        <g transform="translate(15,10)" fill="#FFFFFF">
+          <polygon points="0,-7.5 1.3,-3.6 3.75,-6.5 2.9,-2.9 6.5,-3.75 3.6,-1.3 7.5,0 3.6,1.3 6.5,3.75 2.9,2.9 3.75,6.5 1.3,3.6 0,7.5 -1.3,3.6 -3.75,6.5 -2.9,2.9 -6.5,3.75 -3.6,1.3 -7.5,0 -3.6,-1.3 -6.5,-3.75 -2.9,-2.9 -3.75,-6.5 -1.3,-3.6"/>
+          <circle r="4.1" fill="#000095"/>
+          <circle r="3.4" fill="#FFFFFF"/>
+        </g>
+      </svg>`,
+
+      "Brazil": `<svg viewBox="0 0 60 40" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Flag of Brazil">
+        <rect width="60" height="40" fill="#009C3B"/>
+        <polygon points="30,4 54,20 30,36 6,20" fill="#FFDF00"/>
+        <circle cx="30" cy="20" r="8.8" fill="#002776"/>
+        <path d="M21.4,18.2 Q30,15.2 38.6,21.5" fill="none" stroke="#FFFFFF" stroke-width="2.1"/>
+        <g fill="#FFFFFF">
+          <circle cx="32.5" cy="15.2" r="0.7"/>
+          <circle cx="26.5" cy="22.8" r="0.7"/>
+          <circle cx="30" cy="24.2" r="0.75"/>
+          <circle cx="33.2" cy="23.2" r="0.65"/>
+          <circle cx="29.5" cy="21.5" r="0.65"/>
+        </g>
+      </svg>`,
+
+      "France": `<svg viewBox="0 0 60 40" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Flag of France">
+        <rect width="20" height="40" x="0" fill="#002395"/>
+        <rect width="20" height="40" x="20" fill="#FFFFFF"/>
+        <rect width="20" height="40" x="40" fill="#ED2939"/>
+      </svg>`,
+
+      "Russia": `<svg viewBox="0 0 60 40" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Flag of Russia">
+        <rect width="60" height="13.34" y="0" fill="#FFFFFF"/>
+        <rect width="60" height="13.34" y="13.33" fill="#0039A6"/>
+        <rect width="60" height="13.34" y="26.66" fill="#D52B1E"/>
+      </svg>`,
+
+      "Japan": `<svg viewBox="0 0 60 40" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Flag of Japan">
+        <rect width="60" height="40" fill="#FFFFFF"/>
+        <circle cx="30" cy="20" r="10.5" fill="#BC002D"/>
+      </svg>`,
+
+      "China": `<svg viewBox="0 0 60 40" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Flag of China">
+        <rect width="60" height="40" fill="#DE2910"/>
+        <polygon fill="#FFDE00" points="10,4.5 11.4,8.8 15.9,8.8 12.2,11.4 13.6,15.7 10,13.1 6.4,15.7 7.8,11.4 4.1,8.8 8.6,8.8"/>
+        <polygon fill="#FFDE00" transform="translate(20,4.5) scale(0.32)" points="0,-5 1.4,-1 5.5,-1 2.2,1.4 3.5,5.4 0,2.9 -3.5,5.4 -2.2,1.4 -5.5,-1 -1.4,-1"/>
+        <polygon fill="#FFDE00" transform="translate(23.2,8.5) scale(0.32)" points="0,-5 1.4,-1 5.5,-1 2.2,1.4 3.5,5.4 0,2.9 -3.5,5.4 -2.2,1.4 -5.5,-1 -1.4,-1"/>
+        <polygon fill="#FFDE00" transform="translate(23.2,13.5) scale(0.32)" points="0,-5 1.4,-1 5.5,-1 2.2,1.4 3.5,5.4 0,2.9 -3.5,5.4 -2.2,1.4 -5.5,-1 -1.4,-1"/>
+        <polygon fill="#FFDE00" transform="translate(20,17.5) scale(0.32)" points="0,-5 1.4,-1 5.5,-1 2.2,1.4 3.5,5.4 0,2.9 -3.5,5.4 -2.2,1.4 -5.5,-1 -1.4,-1"/>
+      </svg>`,
+      "Italy": `<svg viewBox="0 0 60 40" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Flag of Italy">
+        <rect width="20" height="40" x="0" fill="#009246"/>
+        <rect width="20" height="40" x="20" fill="#FFFFFF"/>
+        <rect width="20" height="40" x="40" fill="#CE2B37"/>
+      </svg>`,
+      "South Africa": `<svg viewBox="0 0 60 40" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Flag of South Africa">
+        <rect width="60" height="40" fill="#002395"/>
+        <polygon points="0,0 30,20 0,40" fill="#FFB81C"/>
+        <polygon points="0,0 30,20 60,0 60,40 30,20 0,40" fill="#007A4D"/>
+        <polygon points="30,20 60,0 60,40" fill="#FFFFFF"/>
+        <polygon points="30,20 60,0 60,40" fill="#FF0000"/>
+      </svg>`,
+    };
+
+    /* ==========================================================================
+       3. ANIMATED STAR / TIME-PARTICLE CANVAS (60 PARTICLES, MATCHING time.html)
+       ========================================================================== */
+    function initParticles() {
+      const canvas = document.getElementById('particles');
+      const ctx = canvas.getContext('2d');
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+
+      const particlesArray = [];
+      const colors = ['#00e5ff', '#9933ff', '#ffcc00', '#39ff14', '#ffffff'];
+
+      for (let i = 0; i < 60; i++) {
+        particlesArray.push({
+          x: Math.random() * canvas.width,
+          y: Math.random() * canvas.height,
+          size: Math.random() * 2.2 + 0.6,
+          speedY: Math.random() * 0.55 - 0.275,
+          speedX: Math.random() * 0.55 - 0.275,
+          color: colors[Math.floor(Math.random() * colors.length)]
+        });
+      }
+
+      function animate() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        for (let i = 0; i < particlesArray.length; i++) {
+          const p = particlesArray[i];
+          ctx.fillStyle = p.color;
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+          ctx.fill();
+
+          p.x += p.speedX;
+          p.y += p.speedY;
+
+          if (p.x < 0) p.x = canvas.width;
+          if (p.x > canvas.width) p.x = 0;
+          if (p.y < 0) p.y = canvas.height;
+          if (p.y > canvas.height) p.y = 0;
+        }
+        requestAnimationFrame(animate);
+      }
+      animate();
+
+      window.addEventListener('resize', () => {
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+      });
+    }
+
+    /* ==========================================================================
+       4. WEB AUDIO SYNTHESIZED SOUND EFFECTS
+       ========================================================================== */
+    let audioCtx = null;
+
+    function playSound(type) {
+      if (!state.soundEnabled) return;
+      try {
+        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+        const now = audioCtx.currentTime;
+
+        const playNote = (freq, startOffset, duration, wave = 'triangle', vol = 0.12) => {
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = wave;
+          osc.frequency.setValueAtTime(freq, now + startOffset);
+          gain.gain.setValueAtTime(vol, now + startOffset);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + startOffset + duration);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start(now + startOffset);
+          osc.stop(now + startOffset + duration + 0.02);
+        };
+
+        if (type === 'correct') {
+          playNote(523.25, 0, 0.14, 'triangle', 0.13);
+          playNote(659.25, 0.08, 0.14, 'triangle', 0.13);
+          playNote(783.99, 0.16, 0.24, 'triangle', 0.14);
+        } else if (type === 'wrong') {
+          playNote(210, 0, 0.15, 'sawtooth', 0.07);
+          playNote(160, 0.09, 0.18, 'sawtooth', 0.07);
+        } else if (type === 'hint') {
+          playNote(440, 0, 0.1, 'sine', 0.09);
+          playNote(554.37, 0.06, 0.12, 'sine', 0.09);
+        } else if (type === 'victory') {
+          [523.25, 659.25, 783.99, 1046.5, 1318.5].forEach((f, idx) => {
+            playNote(f, idx * 0.09, 0.32, 'triangle', 0.14);
+          });
+        }
+      } catch (e) {
+        // Ignore browser audio autoplay restrictions
+      }
+    }
+
+    /* ==========================================================================
+       5. NON-BLOCKING TOAST BANNER
+       ========================================================================== */
+    let toastTimer = null;
+    function showToast(message, accentColor) {
+      const toast = document.getElementById('toast-banner');
+      toast.textContent = message;
+      toast.style.borderColor = accentColor || 'var(--neon-cyan)';
+      toast.classList.add('show');
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.remove('show');
+      }, 2400);
+    }
+
+    /* ==========================================================================
+       6. APPLICATION STATE & MIND POINTS SYNC (timeLabXP)
+       ========================================================================== */
+    const state = {
+      mode: 'all9',          // 'all9' | 'four'
+      deck: [],              // shuffled copy of PEOPLE_DATA
+      currentIndex: 0,
+      score: 0,
+      sessionXP: 0,
+      hintUsed: false,
+      answered: false,
+      soundEnabled: true,
+      results: []            // { item, correct, pickedCountry }
+    };
+
+    let userXP = 0;
+    try {
+      userXP = parseInt(localStorage.getItem('timeLabXP'), 10) || 0;
+    } catch (e) {
+      userXP = 0;
+    }
+
+    function updateXP(amount) {
+      if (amount > 0) {
+        userXP += amount;
+        state.sessionXP += amount;
+        try {
+          localStorage.setItem('timeLabXP', userXP);
+        } catch (e) {
+          // Ignore storage restrictions
+        }
+      }
+      document.getElementById('xp-counter').textContent = `🧠 ${userXP} Mind Points`;
+    }
+
+    function updateScoreChip() {
+      document.getElementById('score-counter').textContent = `Score: ${state.score} / ${PEOPLE_DATA.length}`;
+    }
+
+    function shuffle(array) {
+      const copy = [...array];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    /* ==========================================================================
+       7. GAME LIFECYCLE
+       ========================================================================== */
+    function startGame() {
+      state.deck = shuffle(PEOPLE_DATA);
+      state.currentIndex = 0;
+      state.score = 0;
+      state.sessionXP = 0;
+      state.hintUsed = false;
+      state.answered = false;
+      state.results = [];
+
+      updateXP(0);
+      updateScoreChip();
+      renderRound();
+    }
+
+    function getChoiceCountries(currentItem) {
+      if (state.mode === 'all9') {
+        // Return all 9 countries in a clean, consistent alphabetical order
+        return [...PEOPLE_DATA]
+          .sort((a, b) => a.country.localeCompare(b.country))
+          .map(item => ({ country: item.country, nationality: item.nationality }));
+      }
+      // 4-Choice Mode: correct country + 3 random distractors
+      const distractors = shuffle(PEOPLE_DATA.filter(item => item.country !== currentItem.country)).slice(0, 3);
+      return shuffle([currentItem, ...distractors]).map(item => ({
+        country: item.country,
+        nationality: item.nationality
+      }));
+    }
+
+    /* ==========================================================================
+       8. RENDER CURRENT ROUND
+       ========================================================================== */
+    function renderRound() {
+      const stage = document.getElementById('game-stage');
+      const total = state.deck.length;
+
+      if (state.currentIndex >= total) {
+        renderSummary();
+        return;
+      }
+
+      const item = state.deck[state.currentIndex];
+      const roundNum = state.currentIndex + 1;
+      const pct = Math.round(((roundNum - 1) / total) * 100);
+      const choices = getChoiceCountries(item);
+      const hasUrl = Boolean(item.wikiCommonsUrl && item.wikiCommonsUrl.trim() !== "");
+
+      stage.classList.remove('animate-pop');
+      void stage.offsetWidth;
+      stage.classList.add('animate-pop');
+
+      stage.innerHTML = `
+        <div class="round-meta">
+          <span class="round-counter">ROUND ${roundNum} OF ${total}</span>
+          <span class="era-badge">⏳ ERA: ${item.era}</span>
+        </div>
+
+        <div class="progress-track">
+          <div class="progress-fill" style="width: ${pct}%;"></div>
+        </div>
+
+        <!-- Photo Frame with Wikimedia Commons Support & Blind Sci-Fi Placeholder -->
+        <div class="photo-stage" id="photo-stage">
+          <img
+            id="archive-img"
+            src="${hasUrl ? item.wikiCommonsUrl : ''}"
+            alt="Historical portrait from ${item.era}"
+            class="${hasUrl ? '' : 'hidden'}"
+          />
+          <div id="photo-placeholder" class="photo-placeholder" style="${hasUrl ? 'display:none;' : ''}">
+            <span class="placeholder-kicker">Temporal Archive Photo Placeholder</span>
+            <div class="placeholder-icon" aria-hidden="true">
+              <svg width="42" height="42" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path>
+                <circle cx="12" cy="13" r="4"></circle>
+              </svg>
+            </div>
+            <h3 class="placeholder-era-title">YEAR / ERA: <span>${item.era}</span></h3>
+            <div class="placeholder-note">
+              <strong>WikiCommons Image Placeholder</strong><br/>
+              Photo Slot #${roundNum} • Era: ${item.era} • Paste Wikimedia Commons URL in <code>PEOPLE_DATA</code>
+            </div>
+          </div>
+          ${hasUrl && item.attribution ? `<div class="photo-attribution">${item.attribution}</div>` : ''}
+        </div>
+
+        <!-- Optional Era Hint -->
+        <div class="hint-bar">
+          <button id="hint-btn" class="action-btn btn-gold" type="button" style="padding: 8px 16px; font-size: 0.82rem;">
+            💡 Era Hint (+10 MP instead of +20 MP)
+          </button>
+          <div id="hint-box" class="hint-box">
+            <strong style="color: var(--neon-gold);">CLUE:</strong> ${item.hint}
+          </div>
+        </div>
+
+        <h2 class="question-prompt">Where are these people from?</h2>
+
+        <!-- Country Flag Options -->
+        <div id="flag-grid" class="flag-grid ${state.mode === 'four' ? 'mode-four' : ''}">
+          ${choices.map(choice => `
+            <button
+              type="button"
+              class="flag-btn"
+              data-country="${choice.country}"
+            >
+              <span class="flag-svg-wrap">${COUNTRY_FLAGS[choice.country] || ''}</span>
+              <span class="flag-btn-text">
+                <span class="flag-country-name">${choice.country}</span>
+                <span class="flag-nationality">${choice.nationality}</span>
+              </span>
+            </button>
+          `).join('')}
+        </div>
+
+        <!-- Revealed Fact Card Container -->
+        <div id="fact-slot"></div>
+      `;
+
+      // Handle image load error fallback to blind placeholder
+      const imgEl = document.getElementById('archive-img');
+      const placeholderEl = document.getElementById('photo-placeholder');
+      if (hasUrl && imgEl) {
+        imgEl.addEventListener('error', () => {
+          imgEl.classList.add('hidden');
+          placeholderEl.style.display = 'flex';
+        });
+      }
+
+      // Wire Hint button
+      const hintBtn = document.getElementById('hint-btn');
+      hintBtn.addEventListener('click', () => {
+        if (state.answered || state.hintUsed) return;
+        state.hintUsed = true;
+        playSound('hint');
+        document.getElementById('hint-box').classList.add('visible');
+        hintBtn.disabled = true;
+        hintBtn.textContent = '💡 Hint Revealed';
+      });
+
+      // Wire Flag Choice buttons
+      const flagButtons = stage.querySelectorAll('.flag-btn');
+      flagButtons.forEach(btn => {
+        btn.addEventListener('click', () => handleGuess(btn, btn.dataset.country, item));
+      });
+    }
+
+    /* ==========================================================================
+       9. HANDLE GUESS & REVEAL FACT CARD
+       ========================================================================== */
+    function handleGuess(clickedBtn, pickedCountry, item) {
+      if (state.answered) return;
+      state.answered = true;
+
+      const isCorrect = pickedCountry === item.country;
+      const hintBtn = document.getElementById('hint-btn');
+      if (hintBtn) hintBtn.disabled = true;
+
+      const allButtons = document.querySelectorAll('#flag-grid .flag-btn');
+      allButtons.forEach(btn => {
+        btn.disabled = true;
+        const c = btn.dataset.country;
+        if (c === item.country) {
+          btn.classList.add('btn-correct');
+        } else if (btn === clickedBtn && !isCorrect) {
+          btn.classList.add('btn-wrong', 'shake');
+        } else {
+          btn.classList.add('dimmed');
+        }
+      });
+
+      let earnedMP = 0;
+      if (isCorrect) {
+        state.score++;
+        earnedMP = state.hintUsed ? 10 : 20;
+        updateXP(earnedMP);
+        updateScoreChip();
+        playSound('correct');
+        showToast(`Correct! ${item.label} (+${earnedMP} Mind Points)`, 'var(--neon-green)');
+      } else {
+        playSound('wrong');
+        showToast(`Not quite! That was ${item.label}.`, 'var(--neon-red)');
+      }
+
+      state.results.push({
+        item,
+        correct: isCorrect,
+        pickedCountry
+      });
+
+      // Update progress bar immediately to reflect completed round
+      const fill = document.querySelector('.progress-fill');
+      if (fill) {
+        const pct = Math.round(((state.currentIndex + 1) / state.deck.length) * 100);
+        fill.style.width = `${pct}%`;
+      }
+
+      // Render Fact Card
+      const isLast = state.currentIndex === state.deck.length - 1;
+      const factSlot = document.getElementById('fact-slot');
+      factSlot.innerHTML = `
+        <div class="fact-card ${isCorrect ? 'is-correct' : 'is-wrong'}">
+          <div class="fact-header">
+            <div class="fact-identity">
+              <span class="flag-svg-wrap" style="width: 46px; height: 30px;">${COUNTRY_FLAGS[item.country]}</span>
+              <h3 class="fact-label">${item.label}</h3>
+            </div>
+            <span class="fact-status-pill ${isCorrect ? 'correct' : 'wrong'}">
+              ${isCorrect ? `✓ Correct (+${earnedMP} MP)` : `✕ Answer: ${item.country}`}
+            </span>
+          </div>
+          <p class="fact-text">${item.fact}</p>
+          <div class="fact-footer">
+            <span class="fact-id-note">Archive ID: PEOPLE_DATA["${item.id}"]</span>
+            <button id="next-round-btn" class="action-btn ${isCorrect ? 'btn-correct' : ''}" type="button">
+              ${isLast ? 'View Mission Summary →' : 'Next Traveler →'}
+            </button>
+          </div>
+        </div>
+      `;
+
+      document.getElementById('next-round-btn').addEventListener('click', () => {
+        state.currentIndex++;
+        state.hintUsed = false;
+        state.answered = false;
+        renderRound();
+      });
+    }
+
+    /* ==========================================================================
+       10. MISSION COMPLETE SUMMARY SCREEN & CONFETTI
+       ========================================================================== */
+    function renderSummary() {
+      const total = state.deck.length;
+      const accuracy = Math.round((state.score / total) * 100);
+
+      // Award +50 Mind Points completion bonus
+      updateXP(50);
+      playSound('victory');
+      launchConfetti();
+      showToast('Mission Complete! +50 Bonus Mind Points', 'var(--neon-gold)');
+
+      const stage = document.getElementById('game-stage');
+      stage.classList.remove('animate-pop');
+      void stage.offsetWidth;
+      stage.classList.add('animate-pop');
+
+      stage.innerHTML = `
+        <div class="summary-header">
+          <h2>Mission Complete!</h2>
+          <p style="color: var(--text-muted); margin: 0;">
+            You identified travelers across 9 historic eras and cultures.
+          </p>
+        </div>
+
+        <div class="summary-stats-grid">
+          <div class="summary-stat-box">
+            <div class="summary-stat-k">Final Score</div>
+            <div class="summary-stat-v" style="color: var(--neon-cyan);">${state.score} / ${total}</div>
+          </div>
+          <div class="summary-stat-box">
+            <div class="summary-stat-k">Accuracy</div>
+            <div class="summary-stat-v" style="color: var(--neon-green);">${accuracy}%</div>
+          </div>
+          <div class="summary-stat-box">
+            <div class="summary-stat-k">Mind Points Earned</div>
+            <div class="summary-stat-v" style="color: var(--neon-gold);">+${state.sessionXP} MP</div>
+          </div>
+        </div>
+
+        <h3 class="recap-title">Temporal Archive Recap (All 9 Eras)</h3>
+        <div class="recap-grid">
+          ${state.results.map(r => `
+            <div class="recap-item ${r.correct ? 'hit' : 'miss'}">
+              <div class="recap-left">
+                <span class="recap-flag">${COUNTRY_FLAGS[r.item.country]}</span>
+                <div>
+                  <div class="recap-name">${r.item.label}</div>
+                  <div class="recap-country">${r.item.country}</div>
+                </div>
+              </div>
+              <span class="recap-badge" style="color: ${r.correct ? 'var(--neon-green)' : 'var(--neon-red)'};">
+                ${r.correct ? '✓ Hit' : '✕ Miss'}
+              </span>
+            </div>
+          `).join('')}
+        </div>
+
+        <div class="summary-actions">
+          <button id="play-again-btn" class="action-btn btn-correct" type="button" style="min-width: 200px;">
+            ↻ Play Again
+          </button>
+          <a href="time.html" class="action-btn btn-purple" style="min-width: 200px;">
+            ← Return to Chronos Hub
+          </a>
+        </div>
+      `;
+
+      document.getElementById('play-again-btn').addEventListener('click', startGame);
+    }
+
+    function launchConfetti() {
+      const canvas = document.getElementById('confetti-canvas');
+      const ctx = canvas.getContext('2d');
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+
+      const colors = ['#00e5ff', '#9933ff', '#ffcc00', '#39ff14', '#ff3355', '#ffffff'];
+      const particles = Array.from({ length: 140 }, () => ({
+        x: Math.random() * canvas.width,
+        y: Math.random() * -canvas.height * 0.5,
+        w: 6 + Math.random() * 6,
+        h: 4 + Math.random() * 5,
+        color: colors[Math.floor(Math.random() * colors.length)],
+        vx: (Math.random() - 0.5) * 4,
+        vy: 2.5 + Math.random() * 4,
+        rot: Math.random() * Math.PI * 2,
+        vRot: (Math.random() - 0.5) * 0.22
+      }));
+
+      let frames = 0;
+      function frame() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        let active = false;
+        particles.forEach(p => {
+          p.x += p.vx;
+          p.y += p.vy;
+          p.rot += p.vRot;
+          if (p.y < canvas.height + 20) active = true;
+          ctx.save();
+          ctx.translate(p.x, p.y);
+          ctx.rotate(p.rot);
+          ctx.fillStyle = p.color;
+          ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+          ctx.restore();
+        });
+        frames++;
+        if (active && frames < 240) {
+          requestAnimationFrame(frame);
+        } else {
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+        }
+      }
+      requestAnimationFrame(frame);
+    }
+
+    /* ==========================================================================
+       11. WIRE UP TOP CONTROLS & INITIALIZE
+       ========================================================================== */
+    function setupControls() {
+      const modeAllBtn = document.getElementById('mode-all-btn');
+      const modeFourBtn = document.getElementById('mode-four-btn');
+
+      function setMode(newMode) {
+        if (state.mode === newMode) return;
+        state.mode = newMode;
+        modeAllBtn.classList.toggle('active', newMode === 'all9');
+        modeFourBtn.classList.toggle('active', newMode === 'four');
+        showToast(
+          newMode === 'all9' ? 'Mode: All 9 Country Flags' : 'Mode: 4-Choice Challenge',
+          'var(--neon-purple)'
+        );
+        startGame();
+      }
+
+      modeAllBtn.addEventListener('click', () => setMode('all9'));
+      modeFourBtn.addEventListener('click', () => setMode('four'));
+
+      document.getElementById('restart-btn').addEventListener('click', () => {
+        showToast('Shuffled all 9 eras!', 'var(--neon-cyan)');
+        startGame();
+      });
+
+      const soundBtn = document.getElementById('sound-toggle-btn');
+      soundBtn.addEventListener('click', () => {
+        state.soundEnabled = !state.soundEnabled;
+        soundBtn.textContent = state.soundEnabled ? '🔊 Sound On' : '🔇 Muted';
+      });
+    }
+
+    window.addEventListener('load', () => {
+      initParticles();
+      setupControls();
+      startGame();
+    });
+  </script>
+</body>
+</html>
