@@ -3,11 +3,11 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Chronos // Where in Time? - Interactive Lab</title>
+  <title>Chronos // Historic Events - Interactive Lab</title>
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Montserrat:wght@300;400;700&display=swap" rel="stylesheet" />
   <style>
     /* ==========================================================================
-       CHRONOS // TIME TRAVEL DESIGN SYSTEM (MATCHING time.html)
+       CHRONOS // TIME TRAVEL DESIGN SYSTEM (MATCHING time.html & People.html)
        ========================================================================== */
     :root {
       --bg-dark: #0d0f1a;
@@ -138,7 +138,7 @@
     }
 
     /* ==========================================================================
-       SHARED ACTION BUTTONS & CONTAINERS (MATCHING time.html)
+       SHARED ACTION BUTTONS & CONTAINERS
        ========================================================================== */
     .action-btn {
       font-family: 'Montserrat', sans-serif;
@@ -307,7 +307,7 @@
       flex-wrap: wrap;
     }
 
-    /* Main Panel (matching .reading-container from time.html) */
+    /* Main Panel */
     .reading-container {
       background: var(--panel-bg);
       padding: 1.75rem;
@@ -369,7 +369,7 @@
     }
 
     /* ==========================================================================
-       TEMPORAL ARCHIVE PHOTO FRAME & BLIND PLACEHOLDER
+       TEMPORAL ARCHIVE PHOTO FRAME & FALLBACK PLACEHOLDER
        ========================================================================== */
     .photo-stage {
       position: relative;
@@ -472,7 +472,7 @@
 
     .placeholder-era-title {
       font-family: 'Playfair Display', serif;
-      font-size: 1.45rem;
+      font-size: 1.4rem;
       font-weight: 900;
       color: #ffffff;
       letter-spacing: 1px;
@@ -488,27 +488,12 @@
     .placeholder-note {
       font-size: 0.78rem;
       color: var(--text-muted);
-      max-width: 440px;
-      line-height: 1.45;
+      max-width: 460px;
+      line-height: 1.5;
       background: rgba(13, 15, 26, 0.78);
       border: 1px dashed rgba(154, 164, 184, 0.35);
       border-radius: 6px;
-      padding: 6px 12px;
-    }
-
-    .photo-attribution {
-      position: absolute;
-      bottom: 8px;
-      left: 10px;
-      right: 10px;
-      z-index: 5;
-      font-size: 0.72rem;
-      color: rgba(245, 245, 245, 0.85);
-      background: rgba(13, 15, 26, 0.78);
-      padding: 4px 10px;
-      border-radius: 5px;
-      text-align: center;
-      backdrop-filter: blur(4px);
+      padding: 7px 13px;
     }
 
     /* Hint Box */
@@ -545,30 +530,32 @@
       font-size: 1.35rem;
       font-weight: 700;
       color: #ffffff;
-      margin: 0 0 1.15rem;
+      margin: 0 0 0.4rem;
       letter-spacing: 0.5px;
     }
 
+    .shortcut-hint {
+      text-align: center;
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      margin: 0 0 1.15rem;
+      letter-spacing: 0.4px;
+    }
+
     /* ==========================================================================
-       FLAG CHOICE GRID (3x3 FOR ALL 9 FLAGS, 2x2 FOR 4-CHOICE MODE)
+       6-OPTION HISTORICAL EVENT GRID (A-F NEON BADGES)
        ========================================================================== */
-    .flag-grid {
+    .option-grid {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: repeat(2, 1fr);
       gap: 12px;
     }
 
-    .flag-grid.mode-four {
-      grid-template-columns: repeat(2, 1fr);
-      max-width: 680px;
-      margin: 0 auto;
-    }
-
-    .flag-btn {
+    .option-btn {
       display: flex;
       align-items: center;
-      gap: 12px;
-      padding: 12px 14px;
+      gap: 13px;
+      padding: 13px 15px;
       background: rgba(13, 15, 26, 0.85);
       border: 1px solid rgba(0, 229, 255, 0.32);
       border-radius: 8px;
@@ -578,65 +565,82 @@
       transition: all 0.22s ease;
       position: relative;
       overflow: hidden;
+      min-height: 68px;
     }
 
-    .flag-btn:hover:not(:disabled) {
+    .option-btn:hover:not(:disabled) {
       background: rgba(0, 229, 255, 0.14);
       border-color: var(--neon-cyan);
       transform: translateY(-2px);
       box-shadow: 0 6px 18px rgba(0, 229, 255, 0.22);
     }
 
-    .flag-btn:disabled {
+    .option-btn:disabled {
       cursor: default;
     }
 
-    .flag-btn.dimmed {
+    .option-btn.dimmed {
       opacity: 0.42;
     }
 
-    .flag-svg-wrap {
-      width: 52px;
-      height: 34px;
-      border-radius: 4px;
-      overflow: hidden;
+    .option-letter {
+      width: 36px;
+      height: 36px;
+      border-radius: 6px;
+      background: rgba(0, 229, 255, 0.1);
+      border: 1px solid rgba(0, 229, 255, 0.45);
+      color: var(--neon-cyan);
+      font-family: 'Playfair Display', serif;
+      font-weight: 900;
+      font-size: 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
       flex-shrink: 0;
-      border: 1px solid rgba(255, 255, 255, 0.22);
-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.45);
-      background: #000;
+      transition: all 0.22s ease;
     }
 
-    .flag-svg-wrap svg {
-      width: 100%;
-      height: 100%;
-      display: block;
+    .option-btn:hover:not(:disabled) .option-letter {
+      background: var(--neon-cyan);
+      color: var(--bg-dark);
+      box-shadow: 0 0 12px rgba(0, 229, 255, 0.6);
     }
 
-    .flag-btn-text {
+    .option-btn.btn-correct .option-letter {
+      background: rgba(57, 255, 20, 0.22);
+      border-color: var(--neon-green);
+      color: var(--neon-green);
+    }
+
+    .option-btn.btn-wrong .option-letter {
+      background: rgba(255, 51, 85, 0.22);
+      border-color: var(--neon-red);
+      color: var(--neon-red);
+    }
+
+    .option-btn-text {
       display: flex;
       flex-direction: column;
-      gap: 2px;
+      gap: 3px;
       min-width: 0;
     }
 
-    .flag-country-name {
+    .option-title {
       font-weight: 700;
       font-size: 0.92rem;
       color: inherit;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
+      line-height: 1.3;
     }
 
-    .flag-nationality {
+    .option-years {
       font-size: 0.74rem;
-      color: var(--text-muted);
-      text-transform: uppercase;
-      letter-spacing: 0.6px;
+      color: var(--neon-gold);
+      font-weight: 700;
+      letter-spacing: 0.5px;
     }
 
-    .flag-btn.btn-correct .flag-nationality,
-    .flag-btn.btn-wrong .flag-nationality {
+    .option-btn.btn-correct .option-years,
+    .option-btn.btn-wrong .option-years {
       color: inherit;
       opacity: 0.9;
     }
@@ -666,7 +670,7 @@
 
     .fact-header {
       display: flex;
-      align-items: center;
+      align-items: flex-start;
       justify-content: space-between;
       flex-wrap: wrap;
       gap: 12px;
@@ -675,8 +679,8 @@
 
     .fact-identity {
       display: flex;
-      align-items: center;
-      gap: 12px;
+      flex-direction: column;
+      gap: 4px;
     }
 
     .fact-label {
@@ -685,7 +689,16 @@
       font-weight: 900;
       color: #ffffff;
       margin: 0;
-      letter-spacing: 0.5px;
+      letter-spacing: 0.4px;
+      line-height: 1.25;
+    }
+
+    .fact-years {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--neon-gold);
+      letter-spacing: 0.6px;
+      text-transform: uppercase;
     }
 
     .fact-status-pill {
@@ -695,6 +708,7 @@
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.8px;
+      white-space: nowrap;
     }
 
     .fact-status-pill.correct {
@@ -790,7 +804,7 @@
 
     .recap-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
       gap: 10px;
       margin-bottom: 1.6rem;
     }
@@ -814,37 +828,21 @@
       border-color: rgba(255, 51, 85, 0.45);
     }
 
-    .recap-left {
-      display: flex;
-      align-items: center;
-      gap: 10px;
+    .recap-info {
       min-width: 0;
-    }
-
-    .recap-flag {
-      width: 40px;
-      height: 26px;
-      border-radius: 3px;
-      overflow: hidden;
-      flex-shrink: 0;
-      border: 1px solid rgba(255, 255, 255, 0.2);
-    }
-
-    .recap-flag svg {
-      width: 100%;
-      height: 100%;
-      display: block;
     }
 
     .recap-name {
       font-weight: 700;
-      font-size: 0.86rem;
+      font-size: 0.84rem;
       color: var(--text-main);
+      line-height: 1.3;
     }
 
-    .recap-country {
+    .recap-years {
       font-size: 0.72rem;
-      color: var(--text-muted);
+      color: var(--neon-gold);
+      margin-top: 2px;
     }
 
     .recap-badge {
@@ -861,7 +859,7 @@
     }
 
     /* ==========================================================================
-       NON-BLOCKING TOAST BANNER (EXACTLY MATCHING time.html)
+       NON-BLOCKING TOAST BANNER
        ========================================================================== */
     #toast-banner {
       position: fixed;
@@ -890,7 +888,7 @@
     }
 
     /* ==========================================================================
-       ANIMATIONS (MATCHING time.html)
+       ANIMATIONS
        ========================================================================== */
     @keyframes popIn {
       0% { transform: scale(0.98); opacity: 0; }
@@ -925,8 +923,8 @@
       .reading-container {
         padding: 1.2rem;
       }
-      .flag-grid {
-        grid-template-columns: repeat(2, 1fr);
+      .option-grid {
+        grid-template-columns: 1fr;
       }
       .summary-stats-grid {
         grid-template-columns: 1fr;
@@ -934,12 +932,8 @@
     }
 
     @media (max-width: 480px) {
-      .flag-grid,
-      .flag-grid.mode-four {
-        grid-template-columns: 1fr;
-      }
       .placeholder-era-title {
-        font-size: 1.15rem;
+        font-size: 1.12rem;
       }
     }
   </style>
@@ -953,12 +947,12 @@
   <header class="header-banner">
     <div class="header-left">
       <a href="time.html" class="action-btn btn-back">← Back to Hub</a>
-      <h1>Chronos // Where in Time?</h1>
+      <h1>Chronos // Historic Events</h1>
     </div>
 
     <div class="stats">
       <span id="xp-counter" class="stat-chip">🧠 0 Mind Points</span>
-      <span id="score-counter" class="stat-chip cyan">Score: 0 / 9</span>
+      <span id="score-counter" class="stat-chip cyan">Score: 0 / 15</span>
       <button id="sound-toggle-btn" class="action-btn btn-sound" type="button" aria-label="Toggle Sound">
         🔊 Sound On
       </button>
@@ -967,11 +961,11 @@
 
   <!-- ==================== MAIN WORKSPACE ==================== -->
   <main id="app-container">
-    <!-- Top Mode & Restart Control Bar -->
+    <!-- Top Option Display Toggle & Restart Control Bar -->
     <section class="control-bar" aria-label="Game Controls">
-      <div class="mode-switch" role="group" aria-label="Answer Choice Mode">
-        <button id="mode-all-btn" class="mode-btn active" type="button">All 9 Flags</button>
-        <button id="mode-four-btn" class="mode-btn" type="button">4-Choice Mode</button>
+      <div class="mode-switch" role="group" aria-label="Option Label Mode">
+        <button id="mode-years-btn" class="mode-btn active" type="button">Show Years on Options</button>
+        <button id="mode-titles-btn" class="mode-btn" type="button">Titles Only</button>
       </div>
 
       <div class="control-right">
@@ -992,312 +986,137 @@
 
   <script>
     /* ==========================================================================
-       1. GAME DATA — PASTE WIKIMEDIA COMMONS IMAGE URLs HERE
+       1. HISTORICAL EVENTS DATABASE (15 MAJOR EVENTS WITH RELATIVE IMAGE PATHS)
        --------------------------------------------------------------------------
-       How to add real Wikimedia Commons photos:
-       1. Open any image page on commons.wikimedia.org
-       2. Copy the direct image URL (usually starts with https://upload.wikimedia.org/...)
-       3. Paste it inside `wikiCommonsUrl: "..."` for the matching entry below.
-       4. Optionally add photographer/license credit inside `attribution: "..."`.
-       When `wikiCommonsUrl` is empty (""), the game automatically renders a blind
-       sci-fi Temporal Archive Photo Placeholder so the quiz remains fully playable.
+       Place your local pictures inside an `images/` folder next to this HTML file
+       using the relative paths below (or update `imageUrl` to match your filenames).
+       If an image file is missing, the game automatically displays a non-spoiler
+       sci-fi Temporal Archive Photo Placeholder.
        ========================================================================== */
-    const PEOPLE_DATA = [
+    const EVENTS_DATA = [
       {
-        id: "germany-1930",
-        era: "1930",
-        country: "Germany",
-        nationality: "German",
-        label: "1930 German",
-        wikiCommonsUrl: "german1930.jpg", // <-- Paste Wikimedia Commons direct image URL here
-        attribution: "",
-        placeholderLabel: "Wikimedia Commons Placeholder: 1930 German",
-        hint: "Central European interwar fashion, Weimar-era street style and architecture.",
-        fact: "In 1930, Weimar Germany was a hub of modernist design (Bauhaus), cinema, and urban street culture."
+        id: "abolition-of-slavery",
+        title: "Abolition of Slavery in Britain and the U.S.",
+        years: "1833 & 1865",
+        century: "19th Century",
+        imageUrl: "images/abolition-of-slavery.jpg",
+        hint: "A 19th-century milestone in human rights and legal emancipation across the Atlantic world.",
+        fact: "Britain passed the Slavery Abolition Act in 1833, and the U.S. ratified the 13th Amendment in 1865 after the American Civil War, dismantling major legal pillars of transatlantic slavery."
       },
       {
-        id: "usa-1800",
-        era: "1800",
-        country: "United States",
-        nationality: "American",
-        label: "1800 American",
-        wikiCommonsUrl: "John_Adams1800usa.jpg", // <-- Paste Wikimedia Commons direct image URL here
-        attribution: "",
-        placeholderLabel: "Wikimedia Commons Placeholder: 1800 American",
-        hint: "Early Federal-period attire, tailcoats, bonnets, and newly founded republic style.",
-        fact: "In 1800, the United States had just moved its capital to Washington, D.C., and fashion reflected the early Federal era."
-        },
-        {
-        id: "mexico-2000",
-        era: "2000",
-        country: "Mexico",
-        nationality: "Mexican",
-        label: "2000 Mexican",
-        wikiCommonsUrl: "mexico2000.jpg", // <-- Paste Wikimedia Commons direct image URL here
-        attribution: "",
-        placeholderLabel: "Wikimedia Commons Placeholder: 2000 Mexican",
-        hint: "Turn-of-the-millennium Latin American urban and cultural street life.",
-        fact: "By the year 2000, Mexico City was one of the largest metropolitan areas in the world, blending centuries of heritage with Y2K culture."
+        id: "revolutions-1848",
+        title: "Revolutions of 1848",
+        years: "1848",
+        century: "19th Century",
+        imageUrl: "images/revolutions-1848.jpg",
+        hint: "A wave of mid-19th-century political upheavals that swept across European capitals.",
+        fact: "Widespread uprisings swept across Europe, challenging monarchies and sparking demands for constitutional rights, nationalism, and labor reforms."
       },
       {
-        id: "taiwan-1990s",
-        era: "1990s",
-        country: "Taiwan",
-        nationality: "Taiwanese",
-        label: "1990s Taiwanese",
-        wikiCommonsUrl: "taiwan1990s.jpg", // <-- Paste Wikimedia Commons direct image URL here
-        attribution: "",
-        placeholderLabel: "Wikimedia Commons Placeholder: 1990s Taiwanese",
-        hint: "Vibrant East Asian night markets, scooters, and 90s street fashion in a rapidly growing tech economy.",
-        fact: "During the 1990s, Taiwan experienced rapid democratic transformation and became a global leader in semiconductors and pop culture."
+        id: "meiji-restoration",
+        title: "Meiji Restoration in Japan",
+        years: "1868",
+        century: "19th Century",
+        imageUrl: "images/meiji-restoration.jpg",
+        hint: "A late-19th-century East Asian turning point that ended feudal rule and accelerated modernization.",
+        fact: "Imperial rule was restored, launching rapid industrialization, modernization, and a shift in East Asian power dynamics."
       },
       {
-        id: "brazil-2000",
-        era: "2000",
-        country: "Brazil",
-        nationality: "Brazilian",
-        label: "2000 Brazilians",
-        wikiCommonsUrl: "brazilian2000.jpg", // <-- Paste Wikimedia Commons direct image URL here
-        attribution: "",
-        placeholderLabel: "Wikimedia Commons Placeholder: 2000 Brazilians",
-        hint: "South American coastal energy, vibrant colors, football culture, and Y2K style.",
-        fact: "In 2000, Brazil celebrated 500 years since Portuguese arrival and was renowned worldwide for its music, carnival, and football culture."
+        id: "first-powered-flight",
+        title: "First Powered Flight",
+        years: "1903",
+        century: "20th Century",
+        imageUrl: "images/first-powered-flight.jpg",
+        hint: "An early-20th-century aviation breakthrough on a windswept North Carolina beach.",
+        fact: "The Wright brothers flew the first controlled, powered airplane at Kitty Hawk, ushering in modern aviation and global travel."
       },
       {
-        id: "france-1998",
-        era: "1998",
-        country: "France",
-        nationality: "French",
-        label: "1998 French",
-        wikiCommonsUrl: "french1998.jpg", // <-- Paste Wikimedia Commons direct image URL here
-        attribution: "",
-        placeholderLabel: "Wikimedia Commons Placeholder: 1998 French",
-        hint: "Western European chic, tricolor pride, and historic 1998 World Cup summer energy.",
-        fact: "In 1998, France hosted and won its first FIFA World Cup, sparking massive celebrations along the Champs-Élysées."
+        id: "world-war-1",
+        title: "World War I",
+        years: "1914–1918",
+        century: "20th Century",
+        imageUrl: "images/world-war-1.jpg",
+        hint: "A global industrial conflict in the 1910s that brought down four major empires.",
+        fact: "Global industrial warfare toppled four empires—German, Austro-Hungarian, Russian, and Ottoman—and redrew maps across Europe and the Middle East."
       },
       {
-        id: "russia-1950",
-        era: "1950",
-        country: "Russia",
-        nationality: "Russian",
-        label: "1950 Russian",
-        wikiCommonsUrl: "russia1950.jpg", // <-- Paste Wikimedia Commons direct image URL here
-        attribution: "",
-        placeholderLabel: "Wikimedia Commons Placeholder: 1950 Russian",
-        hint: "Post-WWII Soviet-era winter coats, ushankas, headscarves, and grand neoclassical backdrops.",
-        fact: "In 1950, post-war Russia (then part of the Soviet Union) was rebuilding cities and entering the early Cold War and Space Race era."
+        id: "russian-revolution",
+        title: "Russian Revolution",
+        years: "1917",
+        century: "20th Century",
+        imageUrl: "images/russian-revolution.jpg",
+        hint: "A dramatic 1917 political upheaval that birthed the world's first socialist state.",
+        fact: "Bolshevik forces overthrew the provisional government, creating the world's first socialist state and reshaping 20th-century geopolitics."
       },
       {
-        id: "japan-1900",
-        era: "1900",
-        country: "Japan",
-        nationality: "Japanese",
-        label: "1900 Japanese",
-        wikiCommonsUrl: "Japanese1900.jpg", // <-- Paste Wikimedia Commons direct image URL here
-        attribution: "",
-        placeholderLabel: "Wikimedia Commons Placeholder: 1900 Japanese",
-        hint: "Meiji-era blend of traditional kimono and newly adopted Western hats and suits.",
-        fact: "Around 1900 (the Meiji era), Japan rapidly modernized while blending traditional kimono dress with Western architecture and railways."
+        id: "great-depression",
+        title: "The Great Depression",
+        years: "1929–late 1930s",
+        century: "20th Century",
+        imageUrl: "images/great-depression.jpg",
+        hint: "A severe global financial crisis that defined the 1930s with breadlines and bank closures.",
+        fact: "A severe worldwide economic collapse triggered mass unemployment, bank failures, and major expansions of state economic intervention."
       },
       {
-        id: "china-1980",
-        era: "1980",
-        country: "China",
-        nationality: "Chinese",
-        label: "1980 Chinese",
-        wikiCommonsUrl: "China1980.jpg", // <-- Paste Wikimedia Commons direct image URL here
-        attribution: "",
-        placeholderLabel: "Wikimedia Commons Placeholder: 1980 Chinese",
-        hint: "Early Reform and Opening-up era: bicycles, Mao suits transitioning to colorful 80s fashion.",
-        fact: "In 1980, China was at the dawn of its Reform and Opening-up era, with bustling bicycle lanes and emerging modern street fashion."
+        id: "world-war-2",
+        title: "World War II and the Holocaust",
+        years: "1939–1945",
+        century: "20th Century",
+        imageUrl: "images/world-war-2.jpg",
+        hint: "The deadliest global conflict in history, ending in 1945 with the birth of the United Nations.",
+        fact: "The deadliest conflict in human history killed tens of millions, included the Holocaust, introduced nuclear weapons, and led to the founding of the United Nations."
       },
       {
-        id: "italy-1960",
-        era: "1960",
-        country: "Italy",
-        nationality: "Italian",
-        label: "1960 Italian",
-        wikiCommonsUrl: "italian1960.jpg", // <-- Paste Wikimedia Commons direct image URL here
-        attribution: "",
-        placeholderLabel: "Wikimedia Commons Placeholder: 1960 Italian",
-        hint: "Post-war Italian elegance, Vespa scooters, and the rise of Italian cinema and fashion.",
-        fact: "In 1960, Italy was experiencing a post-war economic boom, with iconic fashion houses and the golden age of Italian cinema."
+        id: "indian-independence",
+        title: "Decolonization and Indian Independence",
+        years: "1947–1970s",
+        century: "20th Century",
+        imageUrl: "images/indian-independence.jpg",
+        hint: "A mid-20th-century turning point in South Asia that accelerated the end of European colonial empires.",
+        fact: "British rule in South Asia ended in 1947 with the partition of India and Pakistan, accelerating the end of European colonial empires across Asia and Africa."
       },
       {
-        id: "south-africa-1994",
-        era: "1994",
-        country: "South Africa",
-        nationality: "South African",
-        label: "1994 South African",
-        wikiCommonsUrl: "Southafrica1994.jpg", // <-- Paste Wikimedia Commons direct image URL here
-        attribution: "",
-        placeholderLabel: "Wikimedia Commons Placeholder: 1994 South African",
-        hint: "Post-apartheid era, Nelson Mandela's presidency, and vibrant cultural renaissance.",
-        fact: "In 1994, South Africa held its first democratic elections, marking the end of apartheid and the beginning of Nelson Mandela's presidency."
+        id: "founding-prc",
+        title: "Founding of the People's Republic of China",
+        years: "1949",
+        century: "20th Century",
+        imageUrl: "images/founding-prc.jpg",
+        hint: "A major 1949 political proclamation in Beijing following decades of war and civil conflict.",
+        fact: "Following decades of war and civil conflict, the Chinese Communist Party established the People's Republic of China, reshaping East Asia and Cold War alignment."
       },
       {
-        id: "China-2010",
-        era: "2010",
-        country: "China",
-        nationality: "Chinese",
-        label: "2010 Chinese",
-        wikiCommonsUrl: "China2010.jpg", // <-- Paste Wikimedia Commons direct image URL here
-        attribution: "",
-        placeholderLabel: "Wikimedia Commons Placeholder: 2010 Chinese",
-        hint: "Early 2010s China, with rapid urbanization, technological advancement, and a growing global influence.",
-        fact: "In 2010, China was experiencing rapid economic growth and urbanization, becoming the world's second-largest economy."
+        id: "berlin-wall-ussr",
+        title: "Fall of the Berlin Wall and Dissolution of the USSR",
+        years: "1989–1991",
+        century: "20th Century",
+        imageUrl: "images/berlin-wall-ussr.jpg",
+        hint: "Historic events at the turn of the 1990s that brought the decades-long Cold War to an end.",
+        fact: "The Berlin Wall fell in 1989 and the Soviet Union dissolved in 1991, ending the Cold War and shifting global power toward a new international order."
       },
       {
-        id: "Taiwan-2020",
-        era: "2020",
-        country: "Taiwan",
-        nationality: "Taiwanese",
-        label: "2020 Taiwanese",
-        wikiCommonsUrl: "Taiwan2020.jpg", // <-- Paste Wikimedia Commons direct image URL here
-        attribution: "",
-        placeholderLabel: "Wikimedia Commons Placeholder: 2020 Taiwanese",
-        hint: "Contemporary Taiwan, with a blend of traditional culture and modern urban life.",
-        fact: "In 2020, Taiwan was a vibrant democracy with a strong economy and a rich cultural heritage."
+        id: "covid19",
+        title: "The COVID-19 Pandemic",
+        years: "2020–2023",
+        century: "21st Century",
+        imageUrl: "images/covid19.jpg",
+        hint: "A defining 21st-century global crisis that transformed international security and public health.",
+        fact: "The COVID-19 pandemic triggered worldwide public health crises, lockdowns, and economic shifts."
       },
       {
-        id: "Germany-2020",
-        era: "2020",
-        country: "Germany",
-        nationality: "German",
-        label: "2020 German",
-        wikiCommonsUrl: "germany2020.jpg", // <-- Paste Wikimedia Commons direct image URL here
-        attribution: "",
-        placeholderLabel: "Wikimedia Commons Placeholder: 2020 German",
-        hint: "Modern Germany, with a focus on sustainability, technology, and cultural diversity.",
-        fact: "In 2020, Germany was a leading European nation known for its engineering, culture, and commitment to environmental sustainability."
-      },
-      {
-        id: "USA-2020",
-        era: "2020",
-        country: "United States",
-        nationality: "American",
-        label: "2020 American",
-        wikiCommonsUrl: "usa2020.jpg", // <-- Paste Wikimedia Commons direct image URL here
-        attribution: "",
-        placeholderLabel: "Wikimedia Commons Placeholder: 2020 American",
-        hint: "Contemporary United States, with a focus on technology, diversity, and cultural influence.",
-        fact: "In 2020, the United States was a global leader in technology, culture, and politics, facing challenges and opportunities in a rapidly changing world."
+        id: "large-language-models",
+        title: "Introduction of Large Language Models",
+        years: "2022",
+        century: "21st Century",
+        imageUrl: "images/large-language-models.webp",
+        hint: "A late-2022 artificial intelligence breakthrough that brought conversational generative AI into everyday life.",
+        fact: "The public launch of conversational large language models in late 2022 accelerated a global wave of generative AI adoption across work, education, and technology."
       }
-    
     ];
 
-    /* ==========================================================================
-       2. CRISP INLINE SVG FLAGS FOR ALL 9 COUNTRIES
-       ========================================================================== */
-    const COUNTRY_FLAGS = {
-      "Germany": `<svg viewBox="0 0 60 40" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Flag of Germany">
-        <rect width="60" height="13.34" y="0" fill="#000000"/>
-        <rect width="60" height="13.34" y="13.33" fill="#DD0000"/>
-        <rect width="60" height="13.34" y="26.66" fill="#FFCE00"/>
-      </svg>`,
-
-      "United States": `<svg viewBox="0 0 60 40" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Flag of United States">
-        <rect width="60" height="40" fill="#FFFFFF"/>
-        <g fill="#B22234">
-          <rect y="0" width="60" height="3.08"/>
-          <rect y="6.15" width="60" height="3.08"/>
-          <rect y="12.31" width="60" height="3.08"/>
-          <rect y="18.46" width="60" height="3.08"/>
-          <rect y="24.62" width="60" height="3.08"/>
-          <rect y="30.77" width="60" height="3.08"/>
-          <rect y="36.92" width="60" height="3.08"/>
-        </g>
-        <rect width="26" height="21.54" fill="#3C3B6E"/>
-        <g fill="#FFFFFF">
-          <circle cx="4" cy="3.5" r="1"/><circle cx="9" cy="3.5" r="1"/><circle cx="14" cy="3.5" r="1"/><circle cx="19" cy="3.5" r="1"/><circle cx="23.5" cy="3.5" r="1"/>
-          <circle cx="6.5" cy="7.2" r="1"/><circle cx="11.5" cy="7.2" r="1"/><circle cx="16.5" cy="7.2" r="1"/><circle cx="21.5" cy="7.2" r="1"/>
-          <circle cx="4" cy="10.8" r="1"/><circle cx="9" cy="10.8" r="1"/><circle cx="14" cy="10.8" r="1"/><circle cx="19" cy="10.8" r="1"/><circle cx="23.5" cy="10.8" r="1"/>
-          <circle cx="6.5" cy="14.4" r="1"/><circle cx="11.5" cy="14.4" r="1"/><circle cx="16.5" cy="14.4" r="1"/><circle cx="21.5" cy="14.4" r="1"/>
-          <circle cx="4" cy="18" r="1"/><circle cx="9" cy="18" r="1"/><circle cx="14" cy="18" r="1"/><circle cx="19" cy="18" r="1"/><circle cx="23.5" cy="18" r="1"/>
-        </g>
-      </svg>`,
-
-      "Mexico": `<svg viewBox="0 0 60 40" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Flag of Mexico">
-        <rect width="20" height="40" x="0" fill="#006847"/>
-        <rect width="20" height="40" x="20" fill="#FFFFFF"/>
-        <rect width="20" height="40" x="40" fill="#CE1126"/>
-        <!-- Stylized Coat of Arms Emblem -->
-        <g transform="translate(30,20)">
-          <path d="M-5.5,3 C-4.5,6.5 4.5,6.5 5.5,3" fill="none" stroke="#006847" stroke-width="1.6" stroke-linecap="round"/>
-          <ellipse cx="0" cy="-1" rx="3.4" ry="4.2" fill="#8B5A2B"/>
-          <path d="M-4.5,-2 Q0,-6 4.5,-2 Q1.5,0 -1.5,0 Z" fill="#6D431D"/>
-          <circle cx="0" cy="-4.5" r="1.3" fill="#8B5A2B"/>
-          <path d="M-2,2 L2,2 L0,4.5 Z" fill="#2E7D32"/>
-          <circle cx="0" cy="4.2" r="0.9" fill="#D4AF37"/>
-        </g>
-      </svg>`,
-
-      "Taiwan": `<svg viewBox="0 0 60 40" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Flag of Taiwan">
-        <rect width="60" height="40" fill="#FE0000"/>
-        <rect width="30" height="20" fill="#000095"/>
-        <!-- 12-Rayed White Sun -->
-        <g transform="translate(15,10)" fill="#FFFFFF">
-          <polygon points="0,-7.5 1.3,-3.6 3.75,-6.5 2.9,-2.9 6.5,-3.75 3.6,-1.3 7.5,0 3.6,1.3 6.5,3.75 2.9,2.9 3.75,6.5 1.3,3.6 0,7.5 -1.3,3.6 -3.75,6.5 -2.9,2.9 -6.5,3.75 -3.6,1.3 -7.5,0 -3.6,-1.3 -6.5,-3.75 -2.9,-2.9 -3.75,-6.5 -1.3,-3.6"/>
-          <circle r="4.1" fill="#000095"/>
-          <circle r="3.4" fill="#FFFFFF"/>
-        </g>
-      </svg>`,
-
-      "Brazil": `<svg viewBox="0 0 60 40" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Flag of Brazil">
-        <rect width="60" height="40" fill="#009C3B"/>
-        <polygon points="30,4 54,20 30,36 6,20" fill="#FFDF00"/>
-        <circle cx="30" cy="20" r="8.8" fill="#002776"/>
-        <path d="M21.4,18.2 Q30,15.2 38.6,21.5" fill="none" stroke="#FFFFFF" stroke-width="2.1"/>
-        <g fill="#FFFFFF">
-          <circle cx="32.5" cy="15.2" r="0.7"/>
-          <circle cx="26.5" cy="22.8" r="0.7"/>
-          <circle cx="30" cy="24.2" r="0.75"/>
-          <circle cx="33.2" cy="23.2" r="0.65"/>
-          <circle cx="29.5" cy="21.5" r="0.65"/>
-        </g>
-      </svg>`,
-
-      "France": `<svg viewBox="0 0 60 40" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Flag of France">
-        <rect width="20" height="40" x="0" fill="#002395"/>
-        <rect width="20" height="40" x="20" fill="#FFFFFF"/>
-        <rect width="20" height="40" x="40" fill="#ED2939"/>
-      </svg>`,
-
-      "Russia": `<svg viewBox="0 0 60 40" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Flag of Russia">
-        <rect width="60" height="13.34" y="0" fill="#FFFFFF"/>
-        <rect width="60" height="13.34" y="13.33" fill="#0039A6"/>
-        <rect width="60" height="13.34" y="26.66" fill="#D52B1E"/>
-      </svg>`,
-
-      "Japan": `<svg viewBox="0 0 60 40" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Flag of Japan">
-        <rect width="60" height="40" fill="#FFFFFF"/>
-        <circle cx="30" cy="20" r="10.5" fill="#BC002D"/>
-      </svg>`,
-
-      "China": `<svg viewBox="0 0 60 40" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Flag of China">
-        <rect width="60" height="40" fill="#DE2910"/>
-        <polygon fill="#FFDE00" points="10,4.5 11.4,8.8 15.9,8.8 12.2,11.4 13.6,15.7 10,13.1 6.4,15.7 7.8,11.4 4.1,8.8 8.6,8.8"/>
-        <polygon fill="#FFDE00" transform="translate(20,4.5) scale(0.32)" points="0,-5 1.4,-1 5.5,-1 2.2,1.4 3.5,5.4 0,2.9 -3.5,5.4 -2.2,1.4 -5.5,-1 -1.4,-1"/>
-        <polygon fill="#FFDE00" transform="translate(23.2,8.5) scale(0.32)" points="0,-5 1.4,-1 5.5,-1 2.2,1.4 3.5,5.4 0,2.9 -3.5,5.4 -2.2,1.4 -5.5,-1 -1.4,-1"/>
-        <polygon fill="#FFDE00" transform="translate(23.2,13.5) scale(0.32)" points="0,-5 1.4,-1 5.5,-1 2.2,1.4 3.5,5.4 0,2.9 -3.5,5.4 -2.2,1.4 -5.5,-1 -1.4,-1"/>
-        <polygon fill="#FFDE00" transform="translate(20,17.5) scale(0.32)" points="0,-5 1.4,-1 5.5,-1 2.2,1.4 3.5,5.4 0,2.9 -3.5,5.4 -2.2,1.4 -5.5,-1 -1.4,-1"/>
-      </svg>`,
-      "Italy": `<svg viewBox="0 0 60 40" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Flag of Italy">
-        <rect width="20" height="40" x="0" fill="#009246"/>
-        <rect width="20" height="40" x="20" fill="#FFFFFF"/>
-        <rect width="20" height="40" x="40" fill="#CE2B37"/>
-      </svg>`,
-      "South Africa": `<svg viewBox="0 0 60 40" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Flag of South Africa">
-        <rect width="60" height="40" fill="#002395"/>
-        <polygon points="0,0 30,20 0,40" fill="#FFB81C"/>
-        <polygon points="0,0 30,20 60,0 60,40 30,20 0,40" fill="#007A4D"/>
-        <polygon points="30,20 60,0 60,40" fill="#FFFFFF"/>
-        <polygon points="30,20 60,0 60,40" fill="#FF0000"/>
-      </svg>`,
-    };
+    const OPTION_LETTERS = ["A", "B", "C", "D", "E", "F"];
 
     /* ==========================================================================
-       3. ANIMATED STAR / TIME-PARTICLE CANVAS (60 PARTICLES, MATCHING time.html)
+       2. ANIMATED STAR / TIME-PARTICLE CANVAS (60 PARTICLES, MATCHING time.html)
        ========================================================================== */
     function initParticles() {
       const canvas = document.getElementById('particles');
@@ -1347,7 +1166,7 @@
     }
 
     /* ==========================================================================
-       4. WEB AUDIO SYNTHESIZED SOUND EFFECTS
+       3. WEB AUDIO SYNTHESIZED SOUND EFFECTS
        ========================================================================== */
     let audioCtx = null;
 
@@ -1392,7 +1211,7 @@
     }
 
     /* ==========================================================================
-       5. NON-BLOCKING TOAST BANNER
+       4. NON-BLOCKING TOAST BANNER
        ========================================================================== */
     let toastTimer = null;
     function showToast(message, accentColor) {
@@ -1407,18 +1226,19 @@
     }
 
     /* ==========================================================================
-       6. APPLICATION STATE & MIND POINTS SYNC (timeLabXP)
+       5. APPLICATION STATE & MIND POINTS SYNC (timeLabXP)
        ========================================================================== */
     const state = {
-      mode: 'all9',          // 'all9' | 'four'
-      deck: [],              // shuffled copy of PEOPLE_DATA
+      showYears: true,       // true = Show Years on Options | false = Titles Only
+      deck: [],              // shuffled copy of EVENTS_DATA
+      currentChoices: [],    // 6 choices for the current round
       currentIndex: 0,
       score: 0,
       sessionXP: 0,
       hintUsed: false,
       answered: false,
       soundEnabled: true,
-      results: []            // { item, correct, pickedCountry }
+      results: []            // { item, correct, pickedId }
     };
 
     let userXP = 0;
@@ -1442,7 +1262,7 @@
     }
 
     function updateScoreChip() {
-      document.getElementById('score-counter').textContent = `Score: ${state.score} / ${PEOPLE_DATA.length}`;
+      document.getElementById('score-counter').textContent = `Score: ${state.score} / ${EVENTS_DATA.length}`;
     }
 
     function shuffle(array) {
@@ -1455,10 +1275,10 @@
     }
 
     /* ==========================================================================
-       7. GAME LIFECYCLE
+       6. GAME LIFECYCLE
        ========================================================================== */
     function startGame() {
-      state.deck = shuffle(PEOPLE_DATA);
+      state.deck = shuffle(EVENTS_DATA);
       state.currentIndex = 0;
       state.score = 0;
       state.sessionXP = 0;
@@ -1471,23 +1291,15 @@
       renderRound();
     }
 
-    function getChoiceCountries(currentItem) {
-      if (state.mode === 'all9') {
-        // Return all 9 countries in a clean, consistent alphabetical order
-        return [...PEOPLE_DATA]
-          .sort((a, b) => a.country.localeCompare(b.country))
-          .map(item => ({ country: item.country, nationality: item.nationality }));
-      }
-      // 4-Choice Mode: correct country + 3 random distractors
-      const distractors = shuffle(PEOPLE_DATA.filter(item => item.country !== currentItem.country)).slice(0, 3);
-      return shuffle([currentItem, ...distractors]).map(item => ({
-        country: item.country,
-        nationality: item.nationality
-      }));
+    function buildSixChoices(currentItem) {
+      const distractors = shuffle(
+        EVENTS_DATA.filter(ev => ev.id !== currentItem.id)
+      ).slice(0, 5);
+      return shuffle([currentItem, ...distractors]);
     }
 
     /* ==========================================================================
-       8. RENDER CURRENT ROUND
+       7. RENDER CURRENT ROUND
        ========================================================================== */
     function renderRound() {
       const stage = document.getElementById('game-stage');
@@ -1501,8 +1313,7 @@
       const item = state.deck[state.currentIndex];
       const roundNum = state.currentIndex + 1;
       const pct = Math.round(((roundNum - 1) / total) * 100);
-      const choices = getChoiceCountries(item);
-      const hasUrl = Boolean(item.wikiCommonsUrl && item.wikiCommonsUrl.trim() !== "");
+      state.currentChoices = buildSixChoices(item);
 
       stage.classList.remove('animate-pop');
       void stage.offsetWidth;
@@ -1511,36 +1322,35 @@
       stage.innerHTML = `
         <div class="round-meta">
           <span class="round-counter">ROUND ${roundNum} OF ${total}</span>
-          <span class="era-badge">⏳ ERA: ${item.era}</span>
+          <span class="era-badge">⏳ ERA: ${item.century}</span>
         </div>
 
         <div class="progress-track">
           <div class="progress-fill" style="width: ${pct}%;"></div>
         </div>
 
-        <!-- Photo Frame with Wikimedia Commons Support & Blind Sci-Fi Placeholder -->
+        <!-- Local Relative Image Frame with Non-Spoiler Fallback Placeholder -->
         <div class="photo-stage" id="photo-stage">
           <img
             id="archive-img"
-            src="${hasUrl ? item.wikiCommonsUrl : ''}"
-            alt="Historical portrait from ${item.era}"
-            class="${hasUrl ? '' : 'hidden'}"
+            src="${item.imageUrl}"
+            alt="Historical event archive photo for round ${roundNum}"
           />
-          <div id="photo-placeholder" class="photo-placeholder" style="${hasUrl ? 'display:none;' : ''}">
+          <div id="photo-placeholder" class="photo-placeholder" style="display:none;">
             <span class="placeholder-kicker">Temporal Archive Photo Placeholder</span>
             <div class="placeholder-icon" aria-hidden="true">
               <svg width="42" height="42" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
-                <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path>
-                <circle cx="12" cy="13" r="4"></circle>
+                <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+                <circle cx="8.5" cy="8.5" r="1.5"></circle>
+                <polyline points="21 15 16 10 5 21"></polyline>
               </svg>
             </div>
-            <h3 class="placeholder-era-title">YEAR / ERA: <span>${item.era}</span></h3>
+            <h3 class="placeholder-era-title">ARCHIVE SLOT <span>#${roundNum}</span></h3>
             <div class="placeholder-note">
-              <strong>WikiCommons Image Placeholder</strong><br/>
-              Photo Slot #${roundNum} • Era: ${item.era} • Paste Wikimedia Commons URL in <code>PEOPLE_DATA</code>
+              <strong>Local Image Not Found</strong><br/>
+              Place your local photo in the relative <code>images/</code> folder for this round (exact filename revealed after answering so the event stays a surprise).
             </div>
           </div>
-          ${hasUrl && item.attribution ? `<div class="photo-attribution">${item.attribution}</div>` : ''}
         </div>
 
         <!-- Optional Era Hint -->
@@ -1553,20 +1363,22 @@
           </div>
         </div>
 
-        <h2 class="question-prompt">Where are these people from?</h2>
+        <h2 class="question-prompt">Which major historical event is shown?</h2>
+        <p class="shortcut-hint">Select one of the 6 options below (Keyboard: press 1–6 or A–F)</p>
 
-        <!-- Country Flag Options -->
-        <div id="flag-grid" class="flag-grid ${state.mode === 'four' ? 'mode-four' : ''}">
-          ${choices.map(choice => `
+        <!-- 6 Historical Event Options -->
+        <div id="option-grid" class="option-grid">
+          ${state.currentChoices.map((choice, idx) => `
             <button
               type="button"
-              class="flag-btn"
-              data-country="${choice.country}"
+              class="option-btn"
+              data-id="${choice.id}"
+              data-index="${idx}"
             >
-              <span class="flag-svg-wrap">${COUNTRY_FLAGS[choice.country] || ''}</span>
-              <span class="flag-btn-text">
-                <span class="flag-country-name">${choice.country}</span>
-                <span class="flag-nationality">${choice.nationality}</span>
+              <span class="option-letter">${OPTION_LETTERS[idx]}</span>
+              <span class="option-btn-text">
+                <span class="option-title">${choice.title}</span>
+                ${state.showYears ? `<span class="option-years">${choice.years}</span>` : ''}
               </span>
             </button>
           `).join('')}
@@ -1576,10 +1388,10 @@
         <div id="fact-slot"></div>
       `;
 
-      // Handle image load error fallback to blind placeholder
+      // Graceful fallback to non-spoiler placeholder if local image is missing
       const imgEl = document.getElementById('archive-img');
       const placeholderEl = document.getElementById('photo-placeholder');
-      if (hasUrl && imgEl) {
+      if (imgEl) {
         imgEl.addEventListener('error', () => {
           imgEl.classList.add('hidden');
           placeholderEl.style.display = 'flex';
@@ -1597,29 +1409,29 @@
         hintBtn.textContent = '💡 Hint Revealed';
       });
 
-      // Wire Flag Choice buttons
-      const flagButtons = stage.querySelectorAll('.flag-btn');
-      flagButtons.forEach(btn => {
-        btn.addEventListener('click', () => handleGuess(btn, btn.dataset.country, item));
+      // Wire 6 Option buttons
+      const optionButtons = stage.querySelectorAll('.option-btn');
+      optionButtons.forEach(btn => {
+        btn.addEventListener('click', () => handleGuess(btn, btn.dataset.id, item));
       });
     }
 
     /* ==========================================================================
-       9. HANDLE GUESS & REVEAL FACT CARD
+       8. HANDLE GUESS & REVEAL FACT CARD
        ========================================================================== */
-    function handleGuess(clickedBtn, pickedCountry, item) {
+    function handleGuess(clickedBtn, pickedId, item) {
       if (state.answered) return;
       state.answered = true;
 
-      const isCorrect = pickedCountry === item.country;
+      const isCorrect = pickedId === item.id;
       const hintBtn = document.getElementById('hint-btn');
       if (hintBtn) hintBtn.disabled = true;
 
-      const allButtons = document.querySelectorAll('#flag-grid .flag-btn');
+      const allButtons = document.querySelectorAll('#option-grid .option-btn');
       allButtons.forEach(btn => {
         btn.disabled = true;
-        const c = btn.dataset.country;
-        if (c === item.country) {
+        const id = btn.dataset.id;
+        if (id === item.id) {
           btn.classList.add('btn-correct');
         } else if (btn === clickedBtn && !isCorrect) {
           btn.classList.add('btn-wrong', 'shake');
@@ -1635,19 +1447,19 @@
         updateXP(earnedMP);
         updateScoreChip();
         playSound('correct');
-        showToast(`Correct! ${item.label} (+${earnedMP} Mind Points)`, 'var(--neon-green)');
+        showToast(`Correct! ${item.title} (+${earnedMP} Mind Points)`, 'var(--neon-green)');
       } else {
         playSound('wrong');
-        showToast(`Not quite! That was ${item.label}.`, 'var(--neon-red)');
+        showToast(`Not quite! That was ${item.title}.`, 'var(--neon-red)');
       }
 
       state.results.push({
         item,
         correct: isCorrect,
-        pickedCountry
+        pickedId
       });
 
-      // Update progress bar immediately to reflect completed round
+      // Update progress bar immediately
       const fill = document.querySelector('.progress-fill');
       if (fill) {
         const pct = Math.round(((state.currentIndex + 1) / state.deck.length) * 100);
@@ -1661,33 +1473,36 @@
         <div class="fact-card ${isCorrect ? 'is-correct' : 'is-wrong'}">
           <div class="fact-header">
             <div class="fact-identity">
-              <span class="flag-svg-wrap" style="width: 46px; height: 30px;">${COUNTRY_FLAGS[item.country]}</span>
-              <h3 class="fact-label">${item.label}</h3>
+              <h3 class="fact-label">${item.title}</h3>
+              <span class="fact-years">📅 ${item.years} • ${item.century}</span>
             </div>
             <span class="fact-status-pill ${isCorrect ? 'correct' : 'wrong'}">
-              ${isCorrect ? `✓ Correct (+${earnedMP} MP)` : `✕ Answer: ${item.country}`}
+              ${isCorrect ? `✓ Correct (+${earnedMP} MP)` : '✕ Incorrect'}
             </span>
           </div>
           <p class="fact-text">${item.fact}</p>
           <div class="fact-footer">
-            <span class="fact-id-note">Archive ID: PEOPLE_DATA["${item.id}"]</span>
+            <span class="fact-id-note">Local Photo Path: ${item.imageUrl}</span>
             <button id="next-round-btn" class="action-btn ${isCorrect ? 'btn-correct' : ''}" type="button">
-              ${isLast ? 'View Mission Summary →' : 'Next Traveler →'}
+              ${isLast ? 'View Mission Summary →' : 'Next Event →'}
             </button>
           </div>
         </div>
       `;
 
-      document.getElementById('next-round-btn').addEventListener('click', () => {
-        state.currentIndex++;
-        state.hintUsed = false;
-        state.answered = false;
-        renderRound();
-      });
+      document.getElementById('next-round-btn').addEventListener('click', goToNextRound);
+    }
+
+    function goToNextRound() {
+      if (!state.answered) return;
+      state.currentIndex++;
+      state.hintUsed = false;
+      state.answered = false;
+      renderRound();
     }
 
     /* ==========================================================================
-       10. MISSION COMPLETE SUMMARY SCREEN & CONFETTI
+       9. MISSION COMPLETE SUMMARY SCREEN & CONFETTI
        ========================================================================== */
     function renderSummary() {
       const total = state.deck.length;
@@ -1708,7 +1523,7 @@
         <div class="summary-header">
           <h2>Mission Complete!</h2>
           <p style="color: var(--text-muted); margin: 0;">
-            You identified travelers across 9 historic eras and cultures.
+            You completed the 15-event Historic Events archive challenge.
           </p>
         </div>
 
@@ -1727,16 +1542,13 @@
           </div>
         </div>
 
-        <h3 class="recap-title">Temporal Archive Recap (All 9 Eras)</h3>
+        <h3 class="recap-title">Historic Events Archive Recap (All 15 Events)</h3>
         <div class="recap-grid">
           ${state.results.map(r => `
             <div class="recap-item ${r.correct ? 'hit' : 'miss'}">
-              <div class="recap-left">
-                <span class="recap-flag">${COUNTRY_FLAGS[r.item.country]}</span>
-                <div>
-                  <div class="recap-name">${r.item.label}</div>
-                  <div class="recap-country">${r.item.country}</div>
-                </div>
+              <div class="recap-info">
+                <div class="recap-name">${r.item.title}</div>
+                <div class="recap-years">${r.item.years}</div>
               </div>
               <span class="recap-badge" style="color: ${r.correct ? 'var(--neon-green)' : 'var(--neon-red)'};">
                 ${r.correct ? '✓ Hit' : '✕ Miss'}
@@ -1804,29 +1616,41 @@
     }
 
     /* ==========================================================================
-       11. WIRE UP TOP CONTROLS & INITIALIZE
+       10. WIRE UP CONTROLS, KEYBOARD SHORTCUTS & INITIALIZE
        ========================================================================== */
     function setupControls() {
-      const modeAllBtn = document.getElementById('mode-all-btn');
-      const modeFourBtn = document.getElementById('mode-four-btn');
+      const modeYearsBtn = document.getElementById('mode-years-btn');
+      const modeTitlesBtn = document.getElementById('mode-titles-btn');
 
-      function setMode(newMode) {
-        if (state.mode === newMode) return;
-        state.mode = newMode;
-        modeAllBtn.classList.toggle('active', newMode === 'all9');
-        modeFourBtn.classList.toggle('active', newMode === 'four');
+      function setShowYears(show) {
+        if (state.showYears === show) return;
+        state.showYears = show;
+        modeYearsBtn.classList.toggle('active', show);
+        modeTitlesBtn.classList.toggle('active', !show);
         showToast(
-          newMode === 'all9' ? 'Mode: All 9 Country Flags' : 'Mode: 4-Choice Challenge',
+          show ? 'Option Mode: Showing Years' : 'Option Mode: Titles Only (Harder!)',
           'var(--neon-purple)'
         );
-        startGame();
+        // Re-render current option labels without resetting progress if mid-round
+        if (state.currentIndex < state.deck.length && !state.answered) {
+          const optionBtns = document.querySelectorAll('#option-grid .option-btn');
+          optionBtns.forEach((btn, idx) => {
+            const choice = state.currentChoices[idx];
+            if (!choice) return;
+            const textWrap = btn.querySelector('.option-btn-text');
+            textWrap.innerHTML = `
+              <span class="option-title">${choice.title}</span>
+              ${state.showYears ? `<span class="option-years">${choice.years}</span>` : ''}
+            `;
+          });
+        }
       }
 
-      modeAllBtn.addEventListener('click', () => setMode('all9'));
-      modeFourBtn.addEventListener('click', () => setMode('four'));
+      modeYearsBtn.addEventListener('click', () => setShowYears(true));
+      modeTitlesBtn.addEventListener('click', () => setShowYears(false));
 
       document.getElementById('restart-btn').addEventListener('click', () => {
-        showToast('Shuffled all 9 eras!', 'var(--neon-cyan)');
+        showToast('Shuffled all 15 historic events!', 'var(--neon-cyan)');
         startGame();
       });
 
@@ -1834,6 +1658,35 @@
       soundBtn.addEventListener('click', () => {
         state.soundEnabled = !state.soundEnabled;
         soundBtn.textContent = state.soundEnabled ? '🔊 Sound On' : '🔇 Muted';
+      });
+
+      // Keyboard shortcuts: 1-6 or A-F to select option, Enter for Next Event
+      document.addEventListener('keydown', (e) => {
+        if (state.currentIndex >= state.deck.length) return;
+
+        if (state.answered) {
+          if (e.key === 'Enter') {
+            e.preventDefault();
+            goToNextRound();
+          }
+          return;
+        }
+
+        const key = e.key.toUpperCase();
+        let idx = -1;
+        if (key >= '1' && key <= '6') {
+          idx = parseInt(key, 10) - 1;
+        } else {
+          idx = OPTION_LETTERS.indexOf(key);
+        }
+
+        if (idx >= 0 && idx < state.currentChoices.length) {
+          const btn = document.querySelector(`#option-grid .option-btn[data-index="${idx}"]`);
+          const item = state.deck[state.currentIndex];
+          if (btn && item) {
+            handleGuess(btn, btn.dataset.id, item);
+          }
+        }
       });
     }
 
